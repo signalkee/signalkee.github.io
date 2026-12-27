@@ -39,7 +39,7 @@ nav_order: 2
     <div class="row row-cols-1 row-cols-md-2">
       {% assign sorted_projects = site.projects | sort: 'sort_date' | reverse %}
       {% for project in sorted_projects %}
-        {% if project.category == 'Graduate research projects' or project.category == 'Work experience' %}
+        {% if project.category == 'Graduate research projects' or project.category == 'Work experience' or project.category == 'Selected research' %}
           {% include projects.liquid %}
         {% endif %}
       {% endfor %}
@@ -53,6 +53,10 @@ nav_order: 2
     </summary>
     <div class="row row-cols-1 row-cols-md-2 mt-4">
       {% assign sorted_projects = site.projects | sort: 'sort_date' | reverse %}
+      {% assign theses = sorted_projects | where: 'category', 'Undergraduate thesis' %}
+      {% for project in theses %}
+        {% include projects.liquid %}
+      {% endfor %}
       {% for project in sorted_projects %}
         {% if project.category == 'Undergraduate research projects' or project.category == 'Undergraduate projects' %}
           {% include projects.liquid %}

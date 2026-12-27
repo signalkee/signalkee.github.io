@@ -1,3 +1,10 @@
+{% if page.use_journal_metadata %}
+  {% assign journal_entry = site.data.publications.journals | where: 'project', page.url | first %}
+{% endif %}
+{% assign project_venue = page.venue | default: journal_entry.journal %}
+{% assign project_year = page.year | default: journal_entry.year %}
+{% assign project_paper = page.paper | default: journal_entry.paper %}
+
 <div class="project-v2">
   <a class="v2-back-link" href="{{ '/Researches & Projects/' | relative_url }}">← Research</a>
 
@@ -9,13 +16,13 @@
         <p class="project-v2-deck">{{ page.description }}</p>
       {% endif %}
 
-      {% if page.venue or page.year or page.role %}
+      {% if project_venue or project_year or page.role %}
         <div class="project-v2-meta">
-          {% if page.venue -%}
-            <span>{{ page.venue }}</span>
+          {% if project_venue -%}
+            <span>{{ project_venue }}</span>
           {%- endif %}
-          {% if page.year -%}
-            <span>{{ page.year }}</span>
+          {% if project_year -%}
+            <span>{{ project_year }}</span>
           {%- endif %}
           {% if page.role -%}
             <span>{{ page.role }}</span>
@@ -23,10 +30,10 @@
         </div>
       {% endif %}
 
-      {% if page.paper or page.arxiv or page.code or page.video or page.project_url or page.demo %}
+      {% if project_paper or page.arxiv or page.code or page.video or page.project_url or page.demo %}
         <div class="v2-actions project-v2-actions">
-          {% if page.paper -%}
-            <a class="v2-btn v2-btn-primary" href="{{ page.paper }}" target="_blank" rel="noopener">Paper ↗</a>
+          {% if project_paper -%}
+            <a class="v2-btn v2-btn-primary" href="{{ project_paper }}" target="_blank" rel="noopener">Paper ↗</a>
           {%- endif %}
           {% if page.arxiv -%}
             <a class="v2-btn" href="{{ page.arxiv }}" target="_blank" rel="noopener">arXiv ↗</a>
@@ -49,7 +56,7 @@
 
     {% unless page.hide_hero_image %}
       {% if page.img %}
-        <figure class="project-v2-cover">
+        <figure class="project-v2-cover{% if page.fit_cover %} project-cover-fit{% endif %}">
           <img src="{{ page.img | relative_url }}" alt="{{ page.title }} preview" loading="eager">
         </figure>
       {% else %}

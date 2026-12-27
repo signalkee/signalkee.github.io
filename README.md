@@ -1,6 +1,6 @@
 # signalkee.github.io
 
-Personal academic website for **Robin Inho Kee**, Ph.D. student in Robotics at the University of Michigan.
+Personal academic website for **Robin Inho Kee**, Ph.D. candidate in Robotics at the University of Michigan.
 
 ## Site structure
 

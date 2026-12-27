@@ -1,29 +1,82 @@
 ---
 layout: page
-title: "In-Vehicle Noise Classification"
-description: "Few-shot and continual-learning methods for classifying in-vehicle acoustic events."
+title: "Few-Shot and Continual Learning for In-Vehicle Noise Classification"
+description: "Identifying cabin noises from a few labeled recordings and learning new noise classes while retaining earlier ones."
 img: assets/img/softcomp/title.webp
+fit_cover: true
 importance: 94
-category: Undergraduate research projects
-kicker: MACHINE LEARNING · 2023
-year: "2023"
-sort_date: "2023-03-01"
-venue: "Yonsei University"
+category: Selected research
+kicker: IEEE ACCESS 2024 · KDMS 2023
+year: "2023–2024"
+sort_date: "2024-05-01"
+venue: "IEEE Access · KDMS"
+role: "First author (IEEE Access)"
+use_journal_metadata: true
 ---
 
-## Problem
+## Motivation
 
-In-vehicle acoustic classifiers must recognize diverse noise sources while adapting to limited data and new classes.
+A rattle from a headrest can sound much like one from a seat back. How can a classifier tell them apart with only a few labeled recordings? And when a new source of noise appears, how can it learn that sound without forgetting the ones it already knows?
 
-## Work
+## Acoustic signal processing
 
-I worked on few-shot and continual-learning approaches for in-vehicle noise classification, including prototype-based representation learning and replay strategies.
+We converted short recordings into **Mel spectrograms** that show how energy in different frequency bands changes over time. A neural network mapped each spectrogram to a vector, or embedding, so we could compare sounds by their distance in that space.
 
-<div class="row">
-  <div class="col-sm mt-3 mt-md-0">{% include figure.liquid loading="lazy" path="assets/img/softcomp/few-shot-overview.webp" title="Few-shot learning overview" class="img-fluid rounded z-depth-1" %}</div>
-  <div class="col-sm mt-3 mt-md-0">{% include figure.liquid loading="lazy" path="assets/img/softcomp/continual-learning-overview.webp" title="Continual learning overview" class="img-fluid rounded z-depth-1" %}</div>
+## Few-shot learning · IEEE Access 2024
+
+### Network architecture
+
+We trained a convolutional network on triplets of sounds. For each reference sound, the training objective pulled a recording from the same class closer and pushed a different class farther away.
+
+<div class="project-main-figure">
+  <img src="/assets/img/softcomp/few-shot-overview.webp" loading="lazy" alt="Recordings become Mel spectrograms, then a shared convolutional encoder learns to separate noise classes using triplet loss.">
 </div>
 
-## Outcomes
+At classification time, we averaged the labeled embeddings for each class to form its **prototype**. We assigned a new recording to the nearest prototype.
 
-The work led to an IEEE Access paper on a disentangled prototypical convolutional network and a KDMS paper on dynamic prototype-guided memory replay.
+### Embedding visualization
+
+<div class="project-main-figure compact-figure">
+  <img src="/assets/img/softcomp/embedding-comparison.png" width="1194" height="1326" loading="lazy" alt="Vehicle sound locations above two embedding plots. The colored classes overlap before triplet training and separate into clusters afterward.">
+</div>
+<div class="caption">Each color represents a noise class. The triangles in the right plot mark the learned class prototypes.</div>
+
+### Classification results
+
+We evaluated nine noise classes with 10-fold cross-validation. In the **one-shot** setting, each class had just one labeled example to define its prototype. The triplet-trained model reached **96.81%** mean accuracy, up from **92.14%** for the standard prototypical network.
+
+<table class="project-results-table noise-results">
+  <thead><tr><th scope="col">Method</th><th scope="col">1-shot</th><th scope="col">5-shot</th><th scope="col">10-shot</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">CNN</th><td>75.41%</td><td>79.47%</td><td>80.85%</td></tr>
+    <tr><th scope="row">Prototypical networks</th><td>92.14%</td><td>94.02%</td><td>94.48%</td></tr>
+    <tr><th scope="row">Triplet-trained model</th><td>96.81%</td><td>99.51%</td><td>99.57%</td></tr>
+  </tbody>
+</table>
+<div class="caption">Mean accuracy for nine-way classification with one, five or ten labeled examples per class.</div>
+
+## Continual learning · KDMS 2023
+
+### Dynamic prototype memory
+
+As new noise classes arrive, retraining on all past recordings becomes expensive. We used clustering to choose how many prototypes each class needed, then stored recordings near those prototypes. During later training, the model revisited those examples alongside new sounds.
+
+<div class="project-main-figure">
+  <img src="/assets/img/softcomp/continual-learning-overview.webp" loading="lazy" alt="A sequence of classification tasks with prototype-based sample selection and a memory of representative past recordings.">
+</div>
+
+### Class-incremental results
+
+By the fifth task, dynamic memory replay retained **84.22%** classification accuracy, compared with **77.84%** for standard prototype-guided replay. The difference was **6.38 percentage points**.
+
+<div class="project-main-figure compact-figure">
+  <img src="/assets/img/softcomp/replay-accuracy.png" width="1110" height="627" loading="lazy" alt="Across five tasks, dynamic prototype memory in red retains higher accuracy than standard replay and a CNN-Transformer trained without replay.">
+</div>
+
+## Recognition
+
+Our continual learning paper received the **SAS Student Paper Award** at the Korea Data Mining Society conference in 2023.
+
+## My contribution
+
+I was first author of the IEEE Access paper on triplet-trained prototypical networks and co-authored the KDMS paper on dynamic memory replay. I worked on prototype-based representations for classification with limited examples and on replay strategies for learning new classes.

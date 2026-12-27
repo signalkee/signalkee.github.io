@@ -12,7 +12,7 @@ cv_pdf: robin-inho-kee-cv.pdf
   <section class="cv-v2-overview">
     <div class="cv-v2-overview-copy">
       <h2>Multi-robot autonomy, communication-aware coordination, and learning-enabled control.</h2>
-      <p>Ph.D. student in Robotics at the University of Michigan · Draper Scholar</p>
+      <p>Ph.D. candidate in Robotics at the University of Michigan · Draper Scholar</p>
       <div class="v2-actions">
         <a class="v2-btn v2-btn-primary" href="/assets/pdf/robin-inho-kee-cv.pdf" target="_blank" rel="noopener">Open CV PDF ↗</a>
         <a class="v2-btn" href="/assets/pdf/robin-inho-kee-cv.pdf" download>Download PDF ↓</a>
@@ -39,7 +39,7 @@ cv_pdf: robin-inho-kee-cv.pdf
   <section class="cv-web-section">
     <div class="cv-web-heading"><h2>EDUCATION</h2></div>
     <div class="cv-web-list">
-      <article><div><strong>Ph.D. in Robotics</strong><span>University of Michigan · Aug 2025–Present</span></div><p>Advisors: Prof. Vasileios Tzoumas and Prof. Necmiye Ozay.<br>Draper Scholars Program, with Dr. Begum Cannataro as Draper advisor.</p></article>
+      <article><div><strong>Ph.D. in Robotics</strong><span>University of Michigan · Aug 2025–Present</span></div><p>Advanced to candidacy in December 2026.<br>Advisors: Prof. Vasileios Tzoumas and Prof. Necmiye Ozay.<br>Draper Scholars Program, with Dr. Begum Cannataro as Draper advisor.</p></article>
       <article><div><strong>M.S. in Mechanical Engineering</strong><span>University of Michigan · Aug 2023–Dec 2024</span></div></article>
       <article><div><strong>B.S. in Mechanical Engineering</strong><span>Yonsei University · Mar 2016–Feb 2022</span></div><p>Mandatory military service: Republic of Korea Air Force, Oct 2020–Jul 2022.</p></article>
     </div>
