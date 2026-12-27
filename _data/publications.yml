@@ -13,12 +13,6 @@ under_review:
     arxiv: "https://arxiv.org/abs/2504.03038"
     project: "/projects/research-2026-04-01-OA-CBF/"
 
-  - authors: "Sangdo Kim*, Sunwoo Kim*, Jeonguk Kang, Robin Inho Kee, Kyung-Ryoul Mun, Yisoo Lee, KangGeon Kim, Youngsu Cha, Jongwon Lee"
-    title: "Toward Daily-Life Sarcopenia Identification via Real-Time Gait Assessment Using a Wearable Hip Assistive Robot"
-    status: "IEEE Robotics and Automation Letters · Under review"
-    year: "2026"
-    project: "/projects/work-2022-07-01-KIST/"
-
   - authors: "Jin-Hee Lee, Dahyun Nam, Robin Inho Kee, YoungKey Kim, Seok-Jun Buu"
     title: "Vision-Ultrasound Robotic System based on Deep Learning for Gas and Arc Hazard Detection in Manufacturing"
     status: "arXiv preprint"
@@ -63,6 +57,12 @@ conferences:
     project: "/projects/UGresearch-2019-06-01-KBD/"
 
 journals:
+  - authors: "Sangdo Kim*, Sunwoo Kim*, Jeonguk Kang, Robin Inho Kee, Kyung-Ryoul Mun, Yisoo Lee, KangGeon Kim, Youngsu Cha, Jongwon Lee"
+    title: "Real-Time Gait Assessment and Sarcopenia Identification Using a Wearable Hip Assistive Robot"
+    journal: "IEEE Robotics and Automation Letters (RA-L)"
+    year: "2027"
+    project: "/projects/work-2022-07-01-KIST/"
+
   - authors: "Robin Inho Kee, Dahyun Nam, Seok-Jun Buu, Sung-Bae Cho"
     title: "Disentangled Prototypical Convolutional Network for Few-Shot Learning in In-Vehicle Noise Classification"
     journal: "IEEE Access"

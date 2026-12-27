@@ -69,8 +69,8 @@ cv_pdf: robin-inho-kee-cv.pdf
       <article>
         <p class="v2-card-meta">JUL 2022–JUL 2023 · KIST</p>
         <h3>Assistive and Interactive Robotics Lab</h3>
-        <p>Built the sensing and learning pipeline for a 4-DOF wearable hip robot and helped establish human-subject gait-assessment experiments.</p>
-        <div class="cv-impact-row"><span><strong>56</strong> participants</span><span><strong>51,610</strong> strides</span><span><strong>90.17%</strong> stride-wise sarcopenia accuracy</span></div>
+        <p>Developed models to estimate foot trajectories and gait parameters using sensors on a 4-DOF hip robot and instrumented insoles. Helped run motion-capture experiments for our <a href="/projects/work-2022-07-01-KIST/">gait assessment study</a>.</p>
+        <div class="cv-impact-row"><span><strong>56</strong> participants</span><span><strong>51,610</strong> strides for gait estimation</span><span><strong>95.91%</strong> sarcopenia classification accuracy per 20-stride block</span></div>
       </article>
     </div>
   </section>
