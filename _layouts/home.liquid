@@ -111,23 +111,22 @@ layout: default
     </div>
 
     {% assign acdc = site.projects | where: 'demo_featured', true | first %}
+    {% assign icra = site.projects | where: 'url', '/projects/research-2024-02-01-Panagou-ICRA/' | first %}
+    {% assign oa_cbf = site.projects | where: 'url', '/projects/research-2026-04-01-OA-CBF/' | first %}
     <div class="v2-featured-work">
-      <article class="v2-work-card v2-work-card-featured v2-demo-card">
-        <a class="v2-work-image v2-work-image-contain" href="{{ acdc.url | relative_url }}" aria-label="AC-DC project page">
+      <article class="v2-work-card v2-work-card-featured">
+        <div class="v2-work-image v2-work-image-contain">
           <img src="{{ 'assets/img/ac-dc/summary.webp' | relative_url }}" alt="AC-DC summary figure" loading="lazy">
-        </a>
+        </div>
         <div class="v2-work-copy">
           <p class="v2-card-meta">2026 · Multi-Robot Systems <span class="v2-demo-badge">Live Web Demo</span></p>
           <h3>Adaptive Communication for Scalable Dynamic Average Consensus</h3>
           <p>Each robot adapts <strong>who</strong> to communicate with, <strong>when</strong>, and <strong>what</strong> state block to exchange.</p>
-          <div class="v2-actions v2-demo-card-actions">
-            <a class="v2-btn v2-btn-primary" href="{{ acdc.demo }}" target="_blank" rel="noopener">Try Live Demo ↗</a>
-            <a class="v2-text-link" href="{{ acdc.url | relative_url }}">Project page →</a>
-          </div>
+          {% include project-card-links.liquid project=acdc %}
         </div>
       </article>
 
-      <a class="v2-work-card" href="{{ '/projects/research-2024-02-01-Panagou-ICRA/' | relative_url }}">
+      <article class="v2-work-card">
         <div class="v2-work-image">
           <img src="{{ 'assets/img/icra-2025/overview.webp' | relative_url }}" alt="Online Adaptive ICCBF project preview" loading="lazy">
         </div>
@@ -135,11 +134,11 @@ layout: default
           <p class="v2-card-meta">ICRA 2025 · Safe Learning & Control</p>
           <h3>Online Adaptive Input Constrained Control Barrier Functions</h3>
           <p>Learning-based online adaptation of ICCBF parameters with uncertainty-aware verification.</p>
-          <span class="v2-card-cta">Project page →</span>
+          {% include project-card-links.liquid project=icra %}
         </div>
-      </a>
+      </article>
 
-      <a class="v2-work-card" href="{{ '/projects/research-2026-04-01-OA-CBF/' | relative_url }}">
+      <article class="v2-work-card">
         <div class="v2-work-image v2-work-image-contain">
           <video
             autoplay
@@ -156,9 +155,9 @@ layout: default
           <p class="v2-card-meta">2026 Preprint · Safe Learning & Control</p>
           <h3>Online Adaptive Control Barrier Functions</h3>
           <p>Query and validate CBF parameters online under epistemic and aleatoric uncertainty.</p>
-          <span class="v2-card-cta">Project page →</span>
+          {% include project-card-links.liquid project=oa_cbf %}
         </div>
-      </a>
+      </article>
     </div>
   </section>
 

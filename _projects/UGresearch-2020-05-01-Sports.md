@@ -9,6 +9,7 @@ kicker: WEARABLE SENSING · 2020–2021
 year: "2020–2021"
 sort_date: "2020-05-01"
 venue: "Yonsei University"
+use_journal_metadata: true
 ---
 
 ## Project

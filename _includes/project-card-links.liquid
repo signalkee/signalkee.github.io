@@ -1,0 +1,35 @@
+{% assign card = include.project %}
+{% assign card_paper = card.paper %}
+{% unless card_paper %}
+  {% assign publications = site.data.publications %}
+  {% assign card_paper = publications.journals | concat: publications.conferences | where: 'project', card.url | map: 'paper' | compact | first %}
+{% endunless %}
+
+<div class="v2-actions project-card-links">
+  <a
+    class="v2-text-link project-card-link"
+    href="{{ card.redirect | default: card.url | relative_url }}"
+    aria-label="Project page for {{ card.title | escape }}"
+    >Project page →</a
+  >
+  {% if card_paper %}
+    <a
+      class="v2-text-link"
+      href="{{ card_paper | relative_url }}"
+      target="_blank"
+      rel="noopener"
+      aria-label="Paper for {{ card.title | escape }} (opens in a new tab)"
+      >Paper ↗</a
+    >
+  {% endif %}
+  {% if card.demo %}
+    <a
+      class="v2-btn v2-btn-primary"
+      href="{{ card.demo }}"
+      target="_blank"
+      rel="noopener"
+      aria-label="Live Demo for {{ card.title | escape }} (opens in a new tab)"
+      >Live Demo ↗</a
+    >
+  {% endif %}
+</div>
