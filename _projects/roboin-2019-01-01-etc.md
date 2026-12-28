@@ -3,6 +3,7 @@ layout: page
 title: "Early Robotics Projects"
 description: "A collection of hands-on robot builds from Roboin, Yonsei University's robotics club."
 img: assets/img/roboin/room.webp
+hero_alt: "Roboin student robotics workshop"
 importance: 99
 category: Undergraduate projects
 kicker: ROBOTICS CLUB · EARLY WORK
@@ -16,32 +17,32 @@ venue: "Yonsei University · Roboin"
 Roboin was where I learned to build complete robotic systems from hardware upward. I worked on several small platforms spanning sensing, embedded control, aerial robotics, line following, and balancing.
 
 <div class="row">
-  <div class="col-sm mt-3 mt-md-0">{% include figure.liquid loading="lazy" path="assets/img/roboin/drone.webp" title="Quadrotor project" class="img-fluid rounded z-depth-1" %}</div>
-  <div class="col-sm mt-3 mt-md-0">{% include figure.liquid loading="lazy" path="assets/img/roboin/line-tracer.webp" title="Line-tracer project" class="img-fluid rounded z-depth-1" %}</div>
-  <div class="col-sm mt-3 mt-md-0">{% include figure.liquid loading="lazy" path="assets/img/roboin/self-balancing.webp" title="Self-balancing robot" class="img-fluid rounded z-depth-1" %}</div>
+  <div class="col-sm mt-3 mt-md-0">{% include figure.liquid loading="lazy" path="assets/img/roboin/drone.webp" alt="Quadrotor project" class="img-fluid rounded z-depth-1" %}</div>
+  <div class="col-sm mt-3 mt-md-0">{% include figure.liquid loading="lazy" path="assets/img/roboin/line-tracer.webp" alt="Line-tracer project" class="img-fluid rounded z-depth-1" %}</div>
+  <div class="col-sm mt-3 mt-md-0">{% include figure.liquid loading="lazy" path="assets/img/roboin/self-balancing.webp" alt="Self-balancing robot" class="img-fluid rounded z-depth-1" %}</div>
 </div>
 
 <div class="project-motion-grid">
 <div class="project-motion-wrap">
-  <video class="project-motion" autoplay muted loop playsinline poster="/assets/media/roboin/cctv.webp">
+  <video class="project-motion" controls preload="none" muted loop playsinline poster="/assets/media/roboin/cctv.webp">
     <source src="/assets/media/roboin/cctv.mp4" type="video/mp4">
   </video>
   <p class="caption">Early camera / CCTV robotics project.</p>
 </div>
 <div class="project-motion-wrap">
-  <video class="project-motion" autoplay muted loop playsinline poster="/assets/media/roboin/drone.webp">
+  <video class="project-motion" controls preload="none" muted loop playsinline poster="/assets/media/roboin/drone.webp">
     <source src="/assets/media/roboin/drone.mp4" type="video/mp4">
   </video>
   <p class="caption">Quadrotor project in flight.</p>
 </div>
 <div class="project-motion-wrap">
-  <video class="project-motion" autoplay muted loop playsinline poster="/assets/media/roboin/edison.webp">
+  <video class="project-motion" controls preload="none" muted loop playsinline poster="/assets/media/roboin/edison.webp">
     <source src="/assets/media/roboin/edison.mp4" type="video/mp4">
   </video>
   <p class="caption">Embedded mobile-robot project.</p>
 </div>
 <div class="project-motion-wrap">
-  <video class="project-motion" autoplay muted loop playsinline poster="/assets/media/roboin/self-balancing.webp">
+  <video class="project-motion" controls preload="none" muted loop playsinline poster="/assets/media/roboin/self-balancing.webp">
     <source src="/assets/media/roboin/self-balancing.mp4" type="video/mp4">
   </video>
   <p class="caption">Self-balancing robot in development.</p>
@@ -51,7 +52,3 @@ Roboin was where I learned to build complete robotic systems from hardware upwar
 ## What stayed with me
 
 These projects gave me practical experience with fabrication, embedded sensing, debugging, and integration—the physical side of robotics that continues to shape how I approach research systems today.
-
-<div class="row">
-  <div class="col-sm mt-3 mt-md-0">{% include figure.liquid loading="lazy" path="assets/img/roboin/room.webp" title="Roboin lab" class="img-fluid rounded z-depth-1" %}</div>
-</div>

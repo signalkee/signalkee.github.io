@@ -3,13 +3,15 @@ layout: page
 title: "Time Shift Governor-Guided MPC-CBF for Safe Adaptive Cruise Control"
 description: "Reference adaptation, MPC, and relaxed Collision Cone CBFs for adaptive cruise control with rapidly changing lead-vehicle behavior and moving obstacles."
 img: assets/img/ccta-2025/control-architecture.webp
+hero_alt: "Feedback loop from the time shift governor to the MPC controller"
+detail_kicker: SAFE CONTROL
 card_label: "IEEE CCTA 2025 · Safe Control"
 importance: 98
 category: Graduate research projects
 kicker: CCTA 2025 · SAFE CONTROL
 year: "2025"
 sort_date: "2025-08-01"
-venue: "IEEE CCTA 2025"
+venue: "IEEE CCTA"
 role: "Co-first author"
 paper: https://ieeexplore.ieee.org/abstract/document/11151321/
 ---
@@ -19,11 +21,6 @@ paper: https://ieeexplore.ieee.org/abstract/document/11151321/
 Adaptive cruise control becomes difficult when the lead vehicle changes speed or direction abruptly while other obstacles are also moving. We study safe curved-road tracking with a potentially non-cooperative lead vehicle and dynamic obstacles, while jointly optimizing control inputs and a time-shifted reference.
 
 ## Control architecture
-
-<div class="project-v2-body-bleed project-main-figure">
-  <img src="/assets/img/ccta-2025/control-architecture.webp" alt="TSG-guided MPC-CBF control architecture">
-</div>
-<div class="caption">TSG-guided MPC-CBF architecture. The Time Shift Governor generates a virtual lead-vehicle target, while MPC enforces ACC and relaxed collision-cone safety constraints.</div>
 
 The **Time Shift Governor (TSG)** adapts the reference rather than replacing the nominal controller. It shifts the observed lead-vehicle trajectory backward in time, projects that shifted trajectory onto the road reference, and exposes the time shift as an additional optimization variable. The resulting virtual target gives the ego vehicle room to respond before a rapidly changing reference makes the short-horizon MPC-CBF problem infeasible.
 
@@ -39,24 +36,33 @@ For safety, the controller combines a CBF for adaptive cruise control with a **r
 
 We evaluate the controller on a circular road with a fluctuating-speed lead vehicle and **2–5 moving obstacles**. The lead vehicle exhibits sinusoidal speed changes, sudden reversals, and off-track deviations, while the obstacles move along randomized radial trajectories.
 
-The representative cases show two failure modes of the baseline. In one case, the baseline reacts too late to a lead-vehicle reversal and produces a rear-end collision. In another, it reacts too late to a crossing obstacle. The TSG-guided controller adjusts the virtual target through the time-shift variable and maintains safety in both cases.
+### Lead vehicle reversal
+
+The baseline reacts too late when the lead vehicle reverses. The shifted reference gives the ego vehicle room to respond.
+
+<div class="trajectory-pair">
+<figure><img src="/assets/img/ccta-2025/reversal-baseline.webp" loading="lazy" alt="Baseline trajectory ending in a collision during the reversal trial"><figcaption>Baseline MPC-CBF</figcaption></figure>
+<figure><img src="/assets/img/ccta-2025/reversal-tsg.webp" loading="lazy" alt="TSG-guided trajectory completing the reversal trial with a virtual target"><figcaption>TSG-guided MPC-CBF</figcaption></figure>
+</div>
+
+### Crossing obstacle
+
+The baseline collides with a moving obstacle. Adjusting the time shift lets the controller avoid the crossing path.
+
+<div class="trajectory-pair">
+<figure><img src="/assets/img/ccta-2025/crossing-baseline.webp" loading="lazy" alt="Baseline trajectory ending in a collision during the crossing trial"><figcaption>Baseline MPC-CBF</figcaption></figure>
+<figure><img src="/assets/img/ccta-2025/crossing-tsg.webp" loading="lazy" alt="TSG-guided trajectory completing the crossing trial with a virtual target"><figcaption>TSG-guided MPC-CBF</figcaption></figure>
+</div>
+
+<div class="caption">Representative trials from Fig. 2A–B of the <a href="https://ieeexplore.ieee.org/abstract/document/11151321/">CCTA paper</a>. Each pair shows the same scenario. Axis limits differ between panels.</div>
 
 ## Results
 
-<div class="ccta-paper-table-wrap" role="group" aria-label="Performance comparison over 50 randomized trials">
-  <table class="ccta-paper-table">
-    <thead><tr><th>Controller</th><th>Success rate</th><th>Collision rate</th></tr></thead>
-    <tbody>
-      <tr><td>Baseline MPC-CBF</td><td>82%</td><td>18%</td></tr>
-      <tr><td><strong>TSG-guided MPC-CBF</strong></td><td><strong>100%</strong></td><td>0%</td></tr>
-    </tbody>
-  </table>
+<div class="study-bars" role="group" aria-label="Successful trials out of 50 randomized simulations">
+<div><span>Baseline MPC-CBF</span><strong>41/50 · 82%</strong><i style="--rate:82%" aria-hidden="true"></i></div>
+<div><span>TSG-guided MPC-CBF</span><strong>50/50 · 100%</strong><i style="--rate:100%" aria-hidden="true"></i></div>
 </div>
-<div class="caption">Performance comparison over 50 randomized trials reported in the paper.</div>
-
-Across **50 randomized simulations**, the baseline MPC-CBF failed in **9 trials**: six collisions with the lead vehicle and three collisions with dynamic obstacles. The TSG-guided MPC-CBF completed **all 50 trials without collision**.
-
-<div class="project-stat-grid"><div class="project-stat"><strong>50</strong><span>randomized trials</span></div><div class="project-stat"><strong>9</strong><span>baseline failures</span></div><div class="project-stat"><strong>0</strong><span>TSG-guided failures</span></div><div class="project-stat"><strong>100%</strong><span>TSG-guided success rate</span></div></div>
+<div class="caption">Successful runs in 50 randomized simulations (Table I). The baseline collided six times with the lead vehicle and three times with other obstacles. The TSG-guided controller had no collisions in these trials.</div>
 
 ## Takeaway
 
@@ -64,4 +70,4 @@ The study shows how a lightweight reference-governor layer can complement MPC-CB
 
 ## My contribution
 
-I co-developed the formulation and implementation, and contributed to the simulation study and paper as a co-first author.
+I designed and implemented the TSG-guided MPC-CBF controller for dynamic curved-road scenarios and co-wrote the paper as a joint first author.

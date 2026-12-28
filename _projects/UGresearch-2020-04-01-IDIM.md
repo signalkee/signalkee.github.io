@@ -3,6 +3,7 @@ layout: page
 title: "Interoperable Smart Lab"
 description: "Lab automation with connected equipment, a mobile manipulator, and modular robotic tooling."
 img: assets/img/idim/smart-lab.webp
+hero_alt: "Smart Lab instruments linked to a mobile manipulator"
 importance: 96
 category: Undergraduate research projects
 kicker: ROBOTIC LAB AUTOMATION · 2020
@@ -15,12 +16,8 @@ venue: "Seoul National University"
 
 The project explored an interoperable smart laboratory in which robotic systems and experimental equipment could exchange information and execute parts of a laboratory workflow with less direct human intervention.
 
-<div class="row">
-  <div class="col-sm mt-3 mt-md-0">{% include figure.liquid loading="lazy" path="assets/img/idim/smart-lab.webp" title="Smart lab overview" class="img-fluid rounded z-depth-1" %}</div>
-</div>
-
 <div class="project-motion-wrap">
-  <video class="project-motion" autoplay muted loop playsinline poster="/assets/media/idim/gripper.webp">
+  <video class="project-motion" controls preload="none" muted loop playsinline poster="/assets/media/idim/gripper-demo.webp">
     <source src="/assets/media/idim/gripper.mp4" type="video/mp4">
   </video>
   <p class="caption">Modular gripper concept in operation.</p>

@@ -3,6 +3,9 @@ layout: page
 title: "Online Adaptive Control Barrier Functions"
 description: "Runtime CBF parameter adaptation under epistemic and aleatoric uncertainty, with local finite-horizon validation and task-progress-aware selection."
 img: assets/img/oa-cbf/overview.webp
+hero_alt: "Simulated VTOL landing with online CBF parameter updates"
+hero_video: assets/media/oa-cbf/vtol-oacbf.mp4
+hero_poster: assets/media/oa-cbf/vtol-oacbf.webp
 thumb_video: assets/media/oa-cbf/quad3d-topdown.mp4
 thumb_poster: assets/media/oa-cbf/quad3d-topdown.webp
 card_label: "Preprint 2026 · Safe Learning & Control"
@@ -24,7 +27,11 @@ Control Barrier Functions provide a tractable safety layer, but their practical 
 
 OA-CBF asks how those parameters can be **adapted at runtime without treating one learned prediction as automatically trustworthy**.
 
-## OA-CBF
+## From ICCBF to OA-CBF
+
+Our [ICRA 2025 study](https://signalkee.github.io/projects/research-2024-02-01-Panagou-ICRA/) used an ensemble to screen candidate safety parameters for navigation. OA-CBF adds a graph representation of the robot, goal and obstacles, and checks candidates over a finite horizon around the current state.
+
+## How OA-CBF selects parameters
 
 <div class="project-v2-body-bleed project-main-figure">
   <img src="/assets/img/oa-cbf/overview.webp" alt="OA-CBF method overview">
@@ -37,17 +44,13 @@ OA-CBF asks how those parameters can be **adapted at runtime without treating on
 <div><strong>4 · Adapt</strong><p>Select the verified candidate with the best predicted task progress and update the CBF-based controller.</p></div>
 </div></div>
 
-A key change from our ICRA 2025 work is the formulation around **locally validated CBF parameters**. Rather than only screening predicted performance and risk, OA-CBF evaluates candidate parameters over a finite prediction horizon and adapts the controller through repeatedly validated updates.
+The network evaluates many candidates at once. Ensemble disagreement flags unfamiliar situations, while a tail-risk test screens uncertain outcomes. The controller selects the candidate with the best predicted progress among those that pass.
 
-## Why query candidates instead of predicting one parameter?
+## Quantitative results
 
-The learned model does not directly output a single “best” CBF parameter. It evaluates **queried candidates**. This makes uncertainty part of the decision process: candidates can be rejected when the model is not sufficiently confident or when the predicted safety behavior is not locally valid.
+With the graph attention network (GAT), goal-reaching rates ranged from **93.4% to 99.7%** across four simulated systems. Each method used the same 1,000 cases per system. The fully connected (FC) model provides a comparison for the encoder.
 
-<div class="project-highlight-grid">
-<div><strong>Epistemic uncertainty</strong><p>Captures uncertainty associated with the learned model and unfamiliar inputs.</p></div>
-<div><strong>Aleatoric uncertainty</strong><p>Represents variability in the predicted outcome and is considered during candidate verification.</p></div>
-<div><strong>Task progress</strong><p>Among validated candidates, prefer the parameter predicted to make the best mission progress.</p></div>
-</div>
+{% include oa-results.liquid %}
 
 ## VTOL quadplane case study
 
@@ -55,30 +58,30 @@ We apply OA-CBF to a **VTOL quadplane transition and landing scenario**. Fixed l
 
 OA-CBF adapts the parameters with the aircraft state. At high speed it keeps lower parameters, encouraging the elevator to pitch up and generate additional drag; as the aircraft slows, the parameters increase to improve performance.
 
-## Representative motion results
+In the illustrated simulation, the adaptive controller reached the goal in about **9.95 s**, compared with **13.45 s** for fixed low parameters. The fixed high controller collided. These times describe a single maneuver, separate from the randomized trials above.
 
-The official OA-CBF project page includes animated comparisons that show why online adaptation matters in the VTOL transition-and-landing case.
-
-<div class="project-motion-grid oa-cbf-motion-grid">
+<div class="project-motion-grid oa-cbf-motion-grid" data-comparison="VTOL landing">
 <div class="project-motion-wrap">
-  <video class="project-motion" autoplay muted loop playsinline poster="/assets/media/oa-cbf/vtol-fixed-low.webp">
-    <source src="/assets/media/oa-cbf/vtol-fixed-low.mp4" type="video/mp4">
+  <video class="project-motion" controls preload="none" muted loop playsinline poster="/assets/media/oa-cbf/quadplane-low.webp">
+    <source src="/assets/media/oa-cbf/quadplane-low.mp4" type="video/mp4">
   </video>
   <p class="caption">Fixed low CBF parameters remain feasible but produce a large altitude detour.</p>
 </div>
 <div class="project-motion-wrap">
-  <video class="project-motion" autoplay muted loop playsinline poster="/assets/media/oa-cbf/vtol-fixed-high.webp">
-    <source src="/assets/media/oa-cbf/vtol-fixed-high.mp4" type="video/mp4">
+  <video class="project-motion" controls preload="none" muted loop playsinline poster="/assets/media/oa-cbf/quadplane-high.webp">
+    <source src="/assets/media/oa-cbf/quadplane-high.mp4" type="video/mp4">
   </video>
   <p class="caption">Fixed high CBF parameters become infeasible and eventually lead to collision.</p>
 </div>
 <div class="project-motion-wrap">
-  <video class="project-motion" autoplay muted loop playsinline poster="/assets/media/oa-cbf/vtol-oacbf.webp">
-    <source src="/assets/media/oa-cbf/vtol-oacbf.mp4" type="video/mp4">
+  <video class="project-motion" controls preload="none" muted loop playsinline poster="/assets/media/oa-cbf/quadplane-adaptive.webp">
+    <source src="/assets/media/oa-cbf/quadplane-adaptive.mp4" type="video/mp4">
   </video>
   <p class="caption">OA-CBF adapts the CBF parameters with aircraft state to balance safety and task progress.</p>
 </div>
 </div>
+
+<div class="caption">VTOL comparison from the <a href="https://www.taekyung.me/oa-cbf">authors’ project page</a>. The clips start together and hold their final frame until the longest clip ends.</div>
 
 ## Quad3D results
 
@@ -86,13 +89,13 @@ The Quad3D benchmark shows OA-CBF on a fully three-dimensional quadrotor model. 
 
 <div class="project-motion-grid">
 <div class="project-motion-wrap">
-  <video class="project-motion" autoplay muted loop playsinline poster="/assets/media/oa-cbf/quad3d-unified.webp">
+  <video class="project-motion" controls preload="none" muted loop playsinline poster="/assets/media/oa-cbf/quad3d-unified.webp">
     <source src="/assets/media/oa-cbf/quad3d-unified.mp4" type="video/mp4">
   </video>
   <p class="caption">Quad3D: unified view with compared methods.</p>
 </div>
 <div class="project-motion-wrap">
-  <video class="project-motion" autoplay muted loop playsinline poster="/assets/media/oa-cbf/quad3d-oacbf.webp">
+  <video class="project-motion" controls preload="none" muted loop playsinline poster="/assets/media/oa-cbf/quad3d-oacbf.webp">
     <source src="/assets/media/oa-cbf/quad3d-oacbf.mp4" type="video/mp4">
   </video>
   <p class="caption">Quad3D: OA-CBF with graph-attention environment encoding.</p>
@@ -105,23 +108,23 @@ The project also evaluates OA-CBF with a **Dynamic Parabolic CBF (DPCBF)** for a
 
 <div class="project-motion-grid">
 <div class="project-motion-wrap">
-  <video class="project-motion" autoplay muted loop playsinline poster="/assets/media/oa-cbf/dpcbf-unified.webp">
+  <video class="project-motion" controls preload="none" muted loop playsinline poster="/assets/media/oa-cbf/dpcbf-unified.webp">
     <source src="/assets/media/oa-cbf/dpcbf-unified.mp4" type="video/mp4">
   </video>
   <p class="caption">Kinematic bicycle with DPCBF: unified view with compared methods.</p>
 </div>
 <div class="project-motion-wrap">
-  <video class="project-motion" autoplay muted loop playsinline poster="/assets/media/oa-cbf/dpcbf-oacbf.webp">
+  <video class="project-motion" controls preload="none" muted loop playsinline poster="/assets/media/oa-cbf/dpcbf-oacbf.webp">
     <source src="/assets/media/oa-cbf/dpcbf-oacbf.mp4" type="video/mp4">
   </video>
   <p class="caption">Kinematic bicycle with DPCBF: OA-CBF with graph-attention environment encoding.</p>
 </div>
 </div>
 
-## Relationship to our ICRA 2025 work
+## Takeaway
 
-The ICRA 2025 Online Adaptive ICCBF project established uncertainty-aware online parameter adaptation under input constraints using a probabilistic ensemble plus JRD and distributionally robust CVaR verification. OA-CBF extends this research direction with a more general candidate-querying framework, local finite-horizon validation, graph-attention environment encoding, and additional robotic systems.
+A parameter that helps a robot slow down near an obstacle can also delay its progress later. Rechecking the candidates as the robot moves lets the controller adjust that trade-off. The validation covers a local, finite horizon.
 
-## Status
+## My contribution
 
-This project is currently presented as a **2026 preprint**. The project page intentionally does not list an archival journal venue until that publication status is public.
+I integrated the control and learning components, extended the implementation with graph attention and uncertainty-aware screening, and conducted the evaluation across five nonlinear systems.

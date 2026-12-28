@@ -3,7 +3,8 @@ layout: page
 title: "Few-Shot and Continual Learning for In-Vehicle Noise Classification"
 description: "Identifying cabin noises from a few labeled recordings and learning new noise classes while retaining earlier ones."
 img: assets/img/softcomp/title.webp
-fit_cover: true
+hero_alt: "Cabin noise sources and learned feature embeddings"
+detail_kicker: MACHINE LEARNING
 card_label: "IEEE Access 2024 · KDMS 2023"
 importance: 94
 category: Selected research
@@ -18,6 +19,11 @@ use_journal_metadata: true
 ## Motivation
 
 A rattle from a headrest can sound much like one from a seat back. How can a classifier tell them apart with only a few labeled recordings? And when a new source of noise appears, how can it learn that sound without forgetting the ones it already knows?
+
+<div class="project-stat-grid study-pair">
+<div class="project-stat"><strong>96.81%</strong><span>9-way, 1-shot accuracy · IEEE Access 2024</span></div>
+<div class="project-stat"><strong>+6.38 pp</strong><span>Task 5 accuracy gain over standard replay · KDMS 2023</span></div>
+</div>
 
 ## Acoustic signal processing
 
@@ -74,9 +80,11 @@ By the fifth task, dynamic memory replay retained **84.22%** classification accu
   <img src="/assets/img/softcomp/replay-accuracy.png" width="1110" height="627" loading="lazy" alt="Across five tasks, dynamic prototype memory in red retains higher accuracy than standard replay and a CNN-Transformer trained without replay.">
 </div>
 
-## Recognition
+The KDMS paper received the **SAS Student Paper Award** at the Korea Data Mining Society conference in 2023.
 
-Our continual learning paper received the **SAS Student Paper Award** at the Korea Data Mining Society conference in 2023.
+## Takeaway
+
+Prototypes let us classify sounds from very few examples. For continual learning, storing examples near several prototypes helped retain accuracy as new classes arrived.
 
 ## My contribution
 

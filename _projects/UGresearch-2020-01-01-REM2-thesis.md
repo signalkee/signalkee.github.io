@@ -3,7 +3,7 @@ layout: page
 title: "Linear Motor Active Damping for Vibration Reduction in Precision Manufacturing"
 description: "Using direct velocity feedback to suppress resonant vibration in a precision manufacturing test rig."
 img: assets/img/rem2/setup.webp
-fit_cover: true
+hero_alt: "Optical table with the accelerometer, moving mass and motor driver labeled"
 importance: 97
 category: Undergraduate thesis
 kicker: UNDERGRADUATE THESIS · 2020
@@ -20,10 +20,7 @@ During precision machining, vibration between a cutting tool and a workpiece can
 
 We mounted a linear motor and an accelerometer on an optical table. When the motor accelerates its moving mass, the reaction force acts on the table. By timing this force to oppose the table's motion, the motor acts as a damper.
 
-<div class="project-main-figure">
-  <img src="/assets/img/rem2/setup.webp" loading="lazy" alt="Optical table with the moving mass, accelerometer, motor driver and real-time controller labeled.">
-</div>
-<div class="caption">The real-time controller sampled acceleration at 10 kHz and sent a current command to the motor driver.</div>
+The controller sampled acceleration at 10 kHz and sent a current command to the motor driver.
 
 ## Modeling and control
 
@@ -46,7 +43,7 @@ Adding a **12 kg structure** introduced a second degree of freedom (2-DOF). The 
 We excited the rig with a shaker and measured the acceleration response over a range of frequencies. Comparing the peaks with feedback switched on and off let us isolate the effect of active damping.
 
 <div class="project-motion-wrap">
-  <video class="project-motion" autoplay muted loop playsinline poster="/assets/media/rem2/final-result.webp">
+  <video class="project-motion" controls preload="none" muted loop playsinline poster="/assets/media/rem2/final-result.webp">
     <source src="/assets/media/rem2/final-result.mp4" type="video/mp4">
   </video>
   <p class="caption">Free vibration decay and active damping under excitation at 9.8 and 31.3 Hz.</p>

@@ -1,0 +1,260 @@
+<table aria-label="Goal-reaching rate by encoder" class="project-results-table study-table">
+  <thead>
+    <tr>
+      <th scope="col">System</th>
+      <th scope="col">FC</th>
+      <th scope="col">GAT</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">Dynamic unicycle</th>
+      <td>93.5%</td>
+      <td>93.6%</td>
+    </tr>
+    <tr>
+      <th scope="row">Quad2D</th>
+      <td>96.0%</td>
+      <td>96.7%</td>
+    </tr>
+    <tr>
+      <th scope="row">Quad3D</th>
+      <td>94.6%</td>
+      <td>99.7%</td>
+    </tr>
+    <tr>
+      <th scope="row">Bicycle · DPCBF</th>
+      <td>93.2%</td>
+      <td>93.4%</td>
+    </tr>
+  </tbody>
+</table>
+<div class="caption">
+  Goal-reaching rates from Tables IV–V of <a href="https://arxiv.org/abs/2504.03038v7">the December 2026 preprint</a>. Each comparison uses matched
+  initial conditions, obstacle motion, routes and sensor noise.
+</div>
+<details class="study-breakdown">
+  <summary>Compare all methods and failure rates</summary>
+  <p>
+    Infeasibility means the solver could not find a feasible action. Collision includes workspace violations. Timeouts account for the remaining
+    trials. Each table lists the methods evaluated on that system.
+  </p>
+  <div class="study-split">
+    <div>
+      <h4>Dynamic unicycle</h4>
+      <table aria-label="Dynamic unicycle" class="project-results-table study-table">
+        <thead>
+          <tr>
+            <th scope="col">Method</th>
+            <th scope="col">Goal</th>
+            <th scope="col">Infeasible</th>
+            <th scope="col">Collision</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Fixed low</th>
+            <td>22.7%</td>
+            <td>20.1%</td>
+            <td>42.9%</td>
+          </tr>
+          <tr>
+            <th scope="row">Fixed high</th>
+            <td>16.7%</td>
+            <td>82.5%</td>
+            <td>0.3%</td>
+          </tr>
+          <tr>
+            <th scope="row">OD-CBF · QP</th>
+            <td>0.4%</td>
+            <td>98.5%</td>
+            <td>0.6%</td>
+          </tr>
+          <tr>
+            <th scope="row">OD-CBF · MPC</th>
+            <td>26.1%</td>
+            <td>3.0%</td>
+            <td>59.4%</td>
+          </tr>
+          <tr>
+            <th scope="row">BarrierNet</th>
+            <td>15.1%</td>
+            <td>6.7%</td>
+            <td>65.9%</td>
+          </tr>
+          <tr>
+            <th scope="row">OA-CBF · FC</th>
+            <td>93.5%</td>
+            <td>0.0%</td>
+            <td>0.0%</td>
+          </tr>
+          <tr class="study-focus">
+            <th scope="row">OA-CBF · GAT</th>
+            <td>93.6%</td>
+            <td>0.0%</td>
+            <td>0.0%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <h4>Quad2D</h4>
+      <table aria-label="Quad2D" class="project-results-table study-table">
+        <thead>
+          <tr>
+            <th scope="col">Method</th>
+            <th scope="col">Goal</th>
+            <th scope="col">Infeasible</th>
+            <th scope="col">Collision</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Fixed low</th>
+            <td>0.0%</td>
+            <td>96.5%</td>
+            <td>2.6%</td>
+          </tr>
+          <tr>
+            <th scope="row">Fixed high</th>
+            <td>1.6%</td>
+            <td>37.5%</td>
+            <td>1.3%</td>
+          </tr>
+          <tr>
+            <th scope="row">OD-CBF · QP</th>
+            <td>0.0%</td>
+            <td>27.7%</td>
+            <td>72.3%</td>
+          </tr>
+          <tr>
+            <th scope="row">OD-CBF · MPC</th>
+            <td>0.0%</td>
+            <td>5.2%</td>
+            <td>45.1%</td>
+          </tr>
+          <tr>
+            <th scope="row">BarrierNet</th>
+            <td>0.0%</td>
+            <td>95.6%</td>
+            <td>4.4%</td>
+          </tr>
+          <tr>
+            <th scope="row">OA-CBF · FC</th>
+            <td>96.0%</td>
+            <td>0.0%</td>
+            <td>0.0%</td>
+          </tr>
+          <tr class="study-focus">
+            <th scope="row">OA-CBF · GAT</th>
+            <td>96.7%</td>
+            <td>0.0%</td>
+            <td>0.0%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <h4>Quad3D</h4>
+      <table aria-label="Quad3D" class="project-results-table study-table">
+        <thead>
+          <tr>
+            <th scope="col">Method</th>
+            <th scope="col">Goal</th>
+            <th scope="col">Infeasible</th>
+            <th scope="col">Collision</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Fixed low</th>
+            <td>14.7%</td>
+            <td>81.2%</td>
+            <td>0.0%</td>
+          </tr>
+          <tr>
+            <th scope="row">Fixed high</th>
+            <td>46.4%</td>
+            <td>46.7%</td>
+            <td>0.0%</td>
+          </tr>
+          <tr>
+            <th scope="row">OD-CBF · MPC</th>
+            <td>93.1%</td>
+            <td>0.1%</td>
+            <td>0.0%</td>
+          </tr>
+          <tr>
+            <th scope="row">BarrierNet</th>
+            <td>0.0%</td>
+            <td>0.0%</td>
+            <td>100.0%</td>
+          </tr>
+          <tr>
+            <th scope="row">OA-CBF · FC</th>
+            <td>94.6%</td>
+            <td>5.4%</td>
+            <td>0.0%</td>
+          </tr>
+          <tr class="study-focus">
+            <th scope="row">OA-CBF · GAT</th>
+            <td>99.7%</td>
+            <td>0.3%</td>
+            <td>0.0%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <h4>Bicycle · DPCBF</h4>
+      <table aria-label="Bicycle · DPCBF" class="project-results-table study-table">
+        <thead>
+          <tr>
+            <th scope="col">Method</th>
+            <th scope="col">Goal</th>
+            <th scope="col">Infeasible</th>
+            <th scope="col">Collision</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Fixed low</th>
+            <td>3.6%</td>
+            <td>3.3%</td>
+            <td>93.0%</td>
+          </tr>
+          <tr>
+            <th scope="row">Fixed high</th>
+            <td>0.0%</td>
+            <td>100.0%</td>
+            <td>0.0%</td>
+          </tr>
+          <tr>
+            <th scope="row">OD-CBF · QP</th>
+            <td>0.0%</td>
+            <td>0.2%</td>
+            <td>99.8%</td>
+          </tr>
+          <tr>
+            <th scope="row">BarrierNet</th>
+            <td>1.0%</td>
+            <td>0.5%</td>
+            <td>98.5%</td>
+          </tr>
+          <tr>
+            <th scope="row">OA-CBF · FC</th>
+            <td>93.2%</td>
+            <td>0.4%</td>
+            <td>0.0%</td>
+          </tr>
+          <tr class="study-focus">
+            <th scope="row">OA-CBF · GAT</th>
+            <td>93.4%</td>
+            <td>0.6%</td>
+            <td>0.0%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</details>

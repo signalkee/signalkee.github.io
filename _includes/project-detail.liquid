@@ -5,12 +5,14 @@
 {% assign project_year = page.year | default: journal_entry.year %}
 {% assign project_paper = page.paper | default: journal_entry.paper %}
 
+<link rel="stylesheet" href="{{ '/assets/css/project-detail.css' | relative_url | bust_file_cache }}">
+<script src="{{ '/assets/js/project-detail.js' | relative_url | bust_file_cache }}" defer></script>
 <div class="project-v2">
   <a class="v2-back-link" href="{{ '/Researches & Projects/' | relative_url }}">← Research</a>
 
   <header class="project-v2-hero{% if page.hide_hero_image %} project-v2-hero-text{% endif %}">
     <div class="project-v2-copy">
-      <p class="v2-eyebrow">{{ page.kicker | default: page.category | default: 'PROJECT' }}</p>
+      <p class="v2-eyebrow">{{ page.detail_kicker | default: page.kicker | split: ' · ' | first | default: page.category | default: 'PROJECT' }}</p>
       <h1>{{ page.title }}</h1>
       {% if page.description %}
         <p class="project-v2-deck">{{ page.description }}</p>
@@ -21,9 +23,12 @@
           {% if project_venue -%}
             <span>{{ project_venue }}</span>
           {%- endif %}
-          {% if project_year -%}
-            <span>{{ project_year }}</span>
-          {%- endif %}
+          {% assign venue_text = project_venue | append: '' %}
+          {% unless venue_text contains project_year %}
+            {% if project_year -%}
+              <span>{{ project_year }}</span>
+            {%- endif %}
+          {% endunless %}
           {% if page.role -%}
             <span>{{ page.role }}</span>
           {%- endif %}
@@ -55,9 +60,24 @@
     </div>
 
     {% unless page.hide_hero_image %}
-      {% if page.img %}
-        <figure class="project-v2-cover{% if page.fit_cover %} project-cover-fit{% endif %}">
-          <img src="{{ page.img | relative_url }}" alt="{{ page.title }} preview" loading="eager">
+      {% if page.hero_video %}
+        <figure class="project-v2-cover project-cover-motion">
+          <video
+            class="project-motion"
+            controls
+            muted
+            playsinline
+            loop
+            preload="none"
+            aria-label="{{ page.hero_alt | escape }}"
+            poster="{{ page.hero_poster | default: page.thumb_poster | relative_url }}"
+          >
+            <source src="{{ page.hero_video | relative_url }}" type="video/mp4">
+          </video>
+        </figure>
+      {% elsif page.img %}
+        <figure class="project-v2-cover project-cover-fit">
+          <img src="{{ page.img | relative_url }}" alt="{{ page.hero_alt | default: page.title | escape }}" loading="eager">
         </figure>
       {% else %}
         <div class="project-v2-cover project-v2-cover-fallback" aria-hidden="true">
