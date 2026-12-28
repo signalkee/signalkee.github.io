@@ -59,8 +59,8 @@
     }
     if (!eligible.includes(preferred)) preferred = null;
     eligible.sort((a, b) => Number(b === preferred) - Number(a === preferred) || a.distance - b.distance);
-    const selected = eligible.slice(0, mobile.matches || eligible[0]?.group ? 1 : 2);
-    if (selected[1]?.group) selected.pop();
+    const selected = eligible.slice(0, mobile.matches || (eligible[0] && eligible[0].group) ? 1 : 2);
+    if (selected[1] && selected[1].group) selected.pop();
     for (const unit of units) if (!selected.includes(unit)) unit.stop();
     for (const unit of selected) unit.start();
   }
@@ -122,12 +122,15 @@
         }
       });
     }
+  function captionFor(element) {
+    const wrapper = element.closest(".project-motion-wrap");
+    const caption = wrapper && wrapper.querySelector(".caption");
+    return caption && caption.textContent.trim();
+  }
   function register(target, videos, group) {
     const box = document.createElement("div");
     box.className = "film-tools";
-    const name = group
-      ? target.dataset.comparison
-      : target.closest(".project-motion-wrap")?.querySelector(".caption")?.textContent.trim() || videos[0].getAttribute("aria-label") || "video";
+    const name = group ? target.dataset.comparison : captionFor(target) || videos[0].getAttribute("aria-label") || "video";
     if (group) {
       box.classList.add("comparison-tools");
       const text = document.createElement("span");
@@ -198,8 +201,7 @@
     for (const v of videos) {
       v.controls = false;
       v.muted = true;
-      if (!v.hasAttribute("aria-label"))
-        v.setAttribute("aria-label", v.parentElement.closest(".project-motion-wrap")?.querySelector(".caption")?.textContent.trim() || name);
+      if (!v.hasAttribute("aria-label")) v.setAttribute("aria-label", captionFor(v.parentElement) || name);
       if (!group) continue;
       v.loop = false;
       v.addEventListener("canplay", () => {
