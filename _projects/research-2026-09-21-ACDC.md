@@ -11,9 +11,9 @@ venue: "arXiv preprint"
 role: "Lead author"
 arxiv: https://arxiv.org/abs/2609.24702
 paper: https://arxiv.org/pdf/2609.24702
-demo: https://signalkee.github.io/acdc-playground/?mode=tutorial
+demo: https://signalkee.github.io/acdc-playground/depot.html
 demo_explore: https://signalkee.github.io/acdc-playground/?mode=explore
-demo_preview: assets/img/ac-dc/live-demo-3d.webp
+demo_preview: assets/img/ac-dc/warehouse-coordination.webp
 demo_featured: true
 hide_hero_image: true
 results_overview: assets/img/ac-dc/qualitative-overview.png
