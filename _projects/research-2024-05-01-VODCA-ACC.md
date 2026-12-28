@@ -3,6 +3,7 @@ layout: page
 title: "Time Shift Governor-Guided MPC-CBF for Safe Adaptive Cruise Control"
 description: "Reference adaptation, MPC, and relaxed Collision Cone CBFs for adaptive cruise control with rapidly changing lead-vehicle behavior and moving obstacles."
 img: assets/img/ccta-2025/control-architecture.webp
+card_label: "IEEE CCTA 2025 · Safe Control"
 importance: 98
 category: Graduate research projects
 kicker: CCTA 2025 · SAFE CONTROL

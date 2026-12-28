@@ -1,10 +1,8 @@
 <div class="col">
   <article class="project-card-v2">
     {% if project.thumb_video %}
-      <div class="project-card-v2-media">
-        <video autoplay muted loop playsinline poster="{{ project.thumb_poster | relative_url }}" aria-label="{{ project.title }} preview">
-          <source src="{{ project.thumb_video | relative_url }}" type="video/mp4">
-        </video>
+      <div class="project-card-v2-media card-motion{% if project.demo_featured %} card-depot{% endif %}">
+        {% include card-preview.liquid project=project %}
       </div>
     {% elsif project.img %}
       <div class="project-card-v2-media">
@@ -17,7 +15,7 @@
     {% endif %}
     <div class="project-card-v2-body">
       <p class="v2-card-meta">
-        {{ project.kicker | default: project.category -}}
+        {{ project.card_label | default: project.kicker | default: project.category -}}
         {%- if project.demo_featured %}
           <span class="v2-demo-badge">Live Web Demo</span>
         {%- endif %}

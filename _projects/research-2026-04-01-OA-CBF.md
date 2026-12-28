@@ -5,6 +5,7 @@ description: "Runtime CBF parameter adaptation under epistemic and aleatoric unc
 img: assets/img/oa-cbf/overview.webp
 thumb_video: assets/media/oa-cbf/quad3d-topdown.mp4
 thumb_poster: assets/media/oa-cbf/quad3d-topdown.webp
+card_label: "Preprint 2026 · Safe Learning & Control"
 importance: 99
 category: Graduate research projects
 kicker: SAFE LEARNING & CONTROL · 2026

@@ -1,0 +1,12 @@
+{% assign preview = include.project %}
+<video
+  class="card-preview"
+  muted
+  loop
+  playsinline
+  preload="none"
+  poster="{{ preview.thumb_poster | relative_url }}"
+  data-src="{{ preview.thumb_video | relative_url }}"
+  aria-label="{{ preview.title | escape }} preview"
+></video>
+<button class="preview-toggle" type="button" hidden aria-label="Pause preview"></button>

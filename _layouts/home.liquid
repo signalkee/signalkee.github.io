@@ -115,11 +115,14 @@ layout: default
     {% assign oa_cbf = site.projects | where: 'url', '/projects/research-2026-04-01-OA-CBF/' | first %}
     <div class="v2-featured-work">
       <article class="v2-work-card v2-work-card-featured">
-        <div class="v2-work-image v2-work-image-contain">
-          <img src="{{ 'assets/img/ac-dc/summary.webp' | relative_url }}" alt="AC-DC summary figure" loading="lazy">
+        <div class="v2-work-image card-motion">
+          {% include card-preview.liquid project=acdc %}
         </div>
         <div class="v2-work-copy">
-          <p class="v2-card-meta">2026 · Multi-Robot Systems <span class="v2-demo-badge">Live Web Demo</span></p>
+          <p class="v2-card-meta">
+            {{ acdc.card_label }}
+            <span class="v2-demo-badge">Live Web Demo</span>
+          </p>
           <h3>Adaptive Communication for Scalable Dynamic Average Consensus</h3>
           <p>Each robot adapts <strong>who</strong> to communicate with, <strong>when</strong>, and <strong>what</strong> state block to exchange.</p>
           {% include project-card-links.liquid project=acdc %}
@@ -127,11 +130,11 @@ layout: default
       </article>
 
       <article class="v2-work-card">
-        <div class="v2-work-image">
-          <img src="{{ 'assets/img/icra-2025/overview.webp' | relative_url }}" alt="Online Adaptive ICCBF project preview" loading="lazy">
+        <div class="v2-work-image card-motion">
+          {% include card-preview.liquid project=icra %}
         </div>
         <div class="v2-work-copy">
-          <p class="v2-card-meta">ICRA 2025 · Safe Learning & Control</p>
+          <p class="v2-card-meta">{{ icra.card_label }}</p>
           <h3>Online Adaptive Input Constrained Control Barrier Functions</h3>
           <p>Learning-based online adaptation of ICCBF parameters with uncertainty-aware verification.</p>
           {% include project-card-links.liquid project=icra %}
@@ -139,20 +142,11 @@ layout: default
       </article>
 
       <article class="v2-work-card">
-        <div class="v2-work-image v2-work-image-contain">
-          <video
-            autoplay
-            muted
-            loop
-            playsinline
-            poster="{{ 'assets/media/oa-cbf/quad3d-topdown.webp' | relative_url }}"
-            aria-label="OA-CBF 3D quadrotor top-down preview"
-          >
-            <source src="{{ 'assets/media/oa-cbf/quad3d-topdown.mp4' | relative_url }}" type="video/mp4">
-          </video>
+        <div class="v2-work-image card-motion">
+          {% include card-preview.liquid project=oa_cbf %}
         </div>
         <div class="v2-work-copy">
-          <p class="v2-card-meta">2026 Preprint · Safe Learning & Control</p>
+          <p class="v2-card-meta">{{ oa_cbf.card_label }}</p>
           <h3>Online Adaptive Control Barrier Functions</h3>
           <p>Query and validate CBF parameters online under epistemic and aleatoric uncertainty.</p>
           {% include project-card-links.liquid project=oa_cbf %}

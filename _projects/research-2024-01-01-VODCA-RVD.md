@@ -3,6 +3,9 @@ layout: page
 title: "Learning-Accelerated Time Shift Governor for Spacecraft Rendezvous"
 description: "Constraint-aware spacecraft rendezvous and docking using a learning-accelerated Time Shift Governor."
 img: assets/img/scitech-2025/closed-loop.webp
+card_label: "AIAA SciTech 2025 · Safe Control"
+thumb_video: assets/media/scitech-2025/card.mp4
+thumb_poster: assets/media/scitech-2025/card.webp
 importance: 99
 category: Graduate research projects
 kicker: AIAA SCITECH 2025 · SAFE CONTROL

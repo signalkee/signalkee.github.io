@@ -3,6 +3,9 @@ layout: page
 title: "Online Adaptive Input-Constrained Control Barrier Functions"
 description: "Uncertainty-aware online adaptation of ICCBF parameters for safe, input-constrained robot navigation."
 img: assets/img/icra-2025/overview.webp
+card_label: "IEEE ICRA 2025 · Safe Learning & Control"
+thumb_video: assets/media/icra-2025/card.mp4
+thumb_poster: assets/media/icra-2025/card.webp
 importance: 97
 category: Graduate research projects
 kicker: ICRA 2025 · SAFE LEARNING & CONTROL

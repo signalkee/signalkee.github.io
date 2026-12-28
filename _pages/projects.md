@@ -1,6 +1,7 @@
 ---
 layout: page
 title: Research
+card_previews: true
 permalink: /Researches & Projects/
 description: Multi-robot autonomy across selective communication, mission-aware reasoning, prediction-guided execution, and safe learning-enabled control.
 nav: true

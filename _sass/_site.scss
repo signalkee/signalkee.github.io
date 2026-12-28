@@ -2437,3 +2437,107 @@ html[data-theme="dark"] .robin-home .v2-hero-background::after {
     inset: -8px -10px;
   }
 }
+
+/* Shared media framing in the existing home and research grids. */
+.v2-work-image,
+.project-card-v2-media:not(.project-card-v2-fallback) {
+  background: #fff;
+}
+.project-card-v2-media {
+  height: auto;
+  aspect-ratio: 2 / 1;
+  flex: none;
+}
+.project-card-v2-media img,
+.project-card-v2-media video,
+.v2-work-image video {
+  object-fit: contain;
+}
+.project-card-v2-media.card-depot video {
+  object-fit: cover;
+}
+.card-motion {
+  position: relative;
+  overflow: hidden;
+}
+.card-motion video {
+  position: absolute;
+  inset: 0;
+}
+.v2-work-card-featured .card-motion {
+  min-height: 0;
+  align-self: center;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+}
+.v2-work-card-featured {
+  grid-template-rows: auto 1fr;
+}
+.v2-work-card .v2-work-copy {
+  display: flex;
+  flex-direction: column;
+}
+.project-card-v2-body .v2-card-meta,
+.v2-work-copy .v2-card-meta {
+  line-height: 1.45;
+  margin: 0 0 9px;
+}
+.project-card-v2-body h3,
+.v2-work-copy h3 {
+  line-height: 1.24;
+  margin: 0 0 10px;
+}
+.v2-work-copy p:not(.v2-card-meta),
+.project-card-v2-body p:not(.v2-card-meta) {
+  line-height: 1.55;
+  margin: 0 0 14px;
+}
+.v2-work-copy .project-card-links,
+.project-card-v2-body .project-card-links {
+  margin-top: auto;
+}
+.preview-toggle {
+  position: absolute;
+  z-index: 3;
+  bottom: 8px;
+  right: 8px;
+  width: 32px;
+  height: 32px;
+  border: 1px solid #ffffff80;
+  border-radius: 50%;
+  color: white;
+  background: #071d36bc;
+  cursor: pointer;
+}
+.preview-toggle::before {
+  display: block;
+  content: "";
+  margin: auto;
+  width: 9px;
+  height: 12px;
+  border-inline: 3px solid;
+}
+.preview-toggle.is-paused::before {
+  width: 0;
+  height: 0;
+  border: 6px solid transparent;
+  border-left: 10px solid;
+  border-right: 0;
+  transform: translateX(1px);
+}
+.preview-toggle:focus-visible {
+  outline: 3px solid #0a84dd;
+  outline-offset: 2px;
+}
+@media (hover: hover) {
+  .v2-work-card:not(:hover) .preview-toggle:not(:focus-visible):not(.is-paused),
+  .project-card-v2:not(:hover) .preview-toggle:not(:focus-visible):not(.is-paused) {
+    opacity: 0;
+  }
+}
+@media (max-width: 620px) {
+  .v2-work-card .card-motion {
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+  }
+}

@@ -4,6 +4,7 @@ title: "Few-Shot and Continual Learning for In-Vehicle Noise Classification"
 description: "Identifying cabin noises from a few labeled recordings and learning new noise classes while retaining earlier ones."
 img: assets/img/softcomp/title.webp
 fit_cover: true
+card_label: "IEEE Access 2024 · KDMS 2023"
 importance: 94
 category: Selected research
 kicker: IEEE ACCESS 2024 · KDMS 2023

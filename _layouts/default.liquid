@@ -26,6 +26,9 @@
     {% include scripts/jquery.liquid %}
     {% include scripts/bootstrap.liquid %}
     {% include scripts/back_to_top.liquid %}
+    {% if page.layout == 'home' or page.card_previews %}
+      <script src="{{ '/assets/js/card-previews.js' | relative_url | bust_file_cache }}" defer></script>
+    {% endif %}
     <!-- Cloudflare Web Analytics -->
     <script
       type="module"

@@ -2,6 +2,9 @@
 layout: page
 title: "AC-DC: Adaptive Communication for Scalable Dynamic Average Consensus"
 description: "Adaptive peer-to-peer communication for multi-robot ergodic search under finite range, finite rate, and receiver-side interference."
+card_label: "arXiv 2026 · Multi-Robot Systems"
+thumb_video: assets/media/ac-dc/card.mp4
+thumb_poster: assets/media/ac-dc/card.webp
 importance: 120
 category: Current research
 kicker: MULTI-ROBOT SYSTEMS · 2026
