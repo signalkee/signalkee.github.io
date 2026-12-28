@@ -1,0 +1,170 @@
+---
+layout: default
+---
+<link rel="stylesheet" href="{{ '/assets/css/acdc.css' | relative_url | bust_file_cache }}">
+{% assign overview = page.results_overview | relative_url %}
+{% assign curves = '/assets/img/ac-dc/representative-results.webp' | relative_url %}
+{% capture arrow %}<svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13L13 3M4 3H13V12" stroke="currentColor" fill="none" stroke-width="1.8"/></svg>{% endcapture %}
+<article class="acdc-study">
+  <header class="intro">
+    <p class="eyebrow">Multi-robot search · Preprint {{ page.year }}</p>
+    <h1>{{ page.title | escape }} in Multi-Robot Ergodic Search</h1>
+    <p class="byline"><b>Robin Inho Kee</b> <span>Begum Cannataro</span> <span>Vasileios Tzoumas</span></p>
+    <div class="links">
+      <a target="_blank" rel="noopener" href="{{ page.demo }}">Live Demo{{ arrow }}</a
+      ><a target="_blank" rel="noopener" href="{{ page.paper }}">Paper{{ arrow }}</a
+      ><a target="_blank" rel="noopener" href="{{ page.arxiv }}">arXiv{{ arrow }}</a>
+    </div>
+  </header>
+  <div class="reel">
+    <video
+      class="card-preview"
+      muted
+      loop
+      playsinline
+      preload="none"
+      poster="{{ page.thumb_poster | relative_url }}"
+      data-src="{{ page.thumb_video | relative_url }}"
+      aria-label="warehouse search demo"
+    ></video>
+    <button type="button" hidden aria-label="Play warehouse search demo"><span class="resume">Play</span><span class="pause">Pause</span></button>
+  </div>
+  <div class="subtitle">
+    <p>Six drones share updates as they search. Amber fades with sensing. Mint lines mark exchanges. This demo uses a simplified controller.</p>
+    <a target="_blank" rel="noopener" href="{{ page.demo_explore }}">Advanced playground{{ arrow }}</a>
+  </div>
+  <section id="proof">
+    <p class="eyebrow">01 / Paper results</p>
+    <h2>Lower uncertainty with less communication</h2>
+    <p class="lead">
+      AC-DC achieved the lowest mean search uncertainty and communication payload among the three decentralized methods in all 12 settings. Each
+      setting used 20 paired trials.
+    </p>
+    <div class="metricgrid">
+      {% for metric in page.metrics %}
+        <div class="metric">
+          <h3>{{ metric.title }}</h3>
+          <small>{{ metric.description }}</small>
+          {% for row in metric.rows %}
+            <div class="resultrow{% if row.name == 'AC-DC' %} win{% endif %}">
+              <span>{{ row.name }}</span>
+              <i aria-hidden="true" style="--w: {{ row.value | times: 100.0 | divided_by: metric.scale | round: 3 }}%"></i>
+              <b>
+                {{- row.value -}}
+                {{- metric.unit -}}
+              </b>
+            </div>
+          {% endfor %}
+        </div>
+      {% endfor %}
+    </div>
+    <p class="reference">
+      Lower is better for both measures. Each AUC bar averages the 12 setting means. Traffic ratios average each method’s payload relative to AC-DC
+      within each setting. Payload counts attempted transmissions. The ideal centralized reference uses a separate communication model (AUC 0.110,
+      payload 0.5×).
+    </p>
+  </section>
+  <section>
+    <p class="eyebrow">02 / Method</p>
+    <h2>What makes an exchange useful?</h2>
+    <p class="lead">
+      Robots need to know where the team has searched and what it has sensed. Under limited radio range, rate and interference, each robot makes three
+      decisions before receiving its neighbor’s current data.
+    </p>
+    <div class="steps">
+      <div>
+        <h3>What</h3>
+        <p>Choose the block of the team estimate that would benefit most from an update.</p>
+      </div>
+      <div>
+        <h3>When</h3>
+        <p>
+          Request an exchange when its score is high enough. If no neighbor qualifies, use the age of stored information to decide when to refresh it.
+        </p>
+      </div>
+      <div>
+        <h3>Who</h3>
+        <p>Among eligible neighbors, contact the one with the highest score for that block.</p>
+      </div>
+    </div>
+    <details>
+      <summary>How the controller uses two changing team averages</summary>
+      <p>
+        The trajectory stream summarizes visitation. The sensing stream combines observations to update uncertainty. Each robot uses its own estimates
+        of both quantities to plan its next move. The paper holds the receding-horizon ergodic controller fixed across methods.
+      </p>
+      <p>
+        On first successful contact for a stream, a pair exchanges the full stream to initialize neighbor memory. Later decisions use local changes,
+        stored neighbor blocks and drift summaries. A successful ordinary two-way exchange averages the selected block and refreshes the corresponding
+        memory.
+      </p>
+    </details>
+  </section>
+  <section id="trial">
+    <p class="eyebrow">03 / One representative run</p>
+    <h2>When the search priority shifts</h2>
+    <p class="lead">At 100 s, the search priority changes. These snapshots follow the same 11 robots in a 450 × 450 m area.</p>
+    {% comment %}Show aligned crops from the same 2250 × 1995 paper figure, preserving both original color scales.{% endcomment %}
+    <figure class="run-figure">
+      <div class="mapgrid">
+        <span></span>
+        <h3>Before the switch<small>99.95 s</small></h3>
+        <h3>Later in the run<small>247.50 s</small></h3>
+        <div class="rowlabel">
+          <strong>Mission priority</strong>
+          <p class="note">Darker blue marks higher priority.</p>
+          <div class="key priority"><img loading="lazy" src="{{ overview }}" alt=""></div>
+          <div class="scale"><span>0</span><span>2.0 × 10⁻⁴ m⁻²</span></div>
+        </div>
+        <div class="map-panel priority early"><img loading="lazy" src="{{ overview }}" alt="Initial mission priority"></div>
+        <div class="map-panel priority later"><img loading="lazy" src="{{ overview }}" alt="Updated mission priority"></div>
+
+        <div class="rowlabel">
+          <strong>Remaining uncertainty</strong>
+          <p class="note">Darker orange marks more uncertainty.</p>
+          <div class="key uncertainty"><img loading="lazy" src="{{ overview }}" alt=""></div>
+          <div class="scale"><span>0</span><span>1.5</span></div>
+        </div>
+        <div class="map-panel uncertainty early"><img loading="lazy" src="{{ overview }}" alt="Uncertainty at 99.95 seconds"></div>
+        <div class="map-panel uncertainty later"><img loading="lazy" src="{{ overview }}" alt="Uncertainty at 247.50 seconds"></div>
+      </div>
+      <figcaption>
+        Dots mark robot positions. Trails show the previous five seconds. The lower panels pool measurements from all robots for evaluation. The
+        robots continued sensing between snapshots, so the difference includes the effect of additional search.
+      </figcaption>
+    </figure>
+    <p class="reference">
+      <a target="_blank" rel="noopener" href="{{ overview }}">Original figure and baseline references{{ arrow }}</a>
+    </p>
+  </section>
+  <section>
+    <p class="eyebrow">04 / Across the team sizes</p>
+    <h2>How uncertainty changes over time</h2>
+    <p class="lead">
+      The main study spans four densities and three map sizes, with up to 80 robots. The curves show normalized priority-weighted remaining variance.
+      Each run is summarized by the time-averaged area under its curve.
+    </p>
+    <a target="_blank" rel="noopener" href="{{ curves }}"
+      ><img class="curves" loading="lazy" src="{{ curves }}" alt="Remaining variance across four representative settings"
+    ></a>
+    <p class="reference">
+      The dashed line marks the switch at 100 s. Shading shows one sample standard deviation.
+      <a target="_blank" rel="noopener" href="{{ curves }}">Full-size curves{{ arrow }}</a>
+    </p>
+    <details>
+      <summary>Paired comparisons and the 120-robot scaling study</summary>
+      <p>
+        Paired aggregate AUC reductions were 29.5% versus ADMM-DAC and 24.5% versus PP-ACDC. These paired reductions use a different aggregation from
+        the mean AUC bars above.
+      </p>
+      <p>
+        In a separate 600 × 600 m study at 120 robots, AC-DC used 19.3 MB with an AUC of 0.129. The ideal centralized reference used 19.2 MB with an
+        AUC of 0.041 and had exact team information outside the constrained mesh.
+      </p>
+    </details>
+  </section>
+  <footer>
+    <a target="_blank" rel="noopener" href="{{ page.paper }}">Read the paper{{ arrow }}</a
+    ><a target="_blank" rel="noopener" href="{{ page.demo }}">Try the live demo{{ arrow }}</a>
+  </footer>
+</article>
