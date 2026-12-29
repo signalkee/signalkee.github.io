@@ -1,9 +1,9 @@
 <div class="acdc-figure metricgrid">
-  {% for metric in page.metrics %}
+  {%- for metric in page.metrics -%}
     <div class="metric">
       <h3>{{ metric.title }}</h3>
       <small>{{ metric.description }}</small>
-      {% for row in metric.rows %}
+      {%- for row in metric.rows -%}
         <div class="resultrow{% if row.name == 'AC-DC' %} win{% endif %}">
           <span>{{ row.name }}</span>
           <i aria-hidden="true" style="--w: {{ row.value | times: 100.0 | divided_by: metric.scale | round: 3 }}%"></i>
@@ -12,7 +12,7 @@
             {{- metric.unit -}}
           </b>
         </div>
-      {% endfor %}
+      {%- endfor -%}
     </div>
-  {% endfor %}
+  {%- endfor -%}
 </div>
