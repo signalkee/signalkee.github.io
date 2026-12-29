@@ -32,21 +32,21 @@ cv_pdf: robin-inho-kee-cv.pdf
   </section>
 
   <details class="cv-v2-embed">
-    <summary><span><strong>Embedded PDF preview</strong><small>Open the complete two-page academic CV without leaving this page.</small></span><span class="archive-toggle">Show preview ↓</span></summary>
+    <summary><span><strong>Embedded PDF preview</strong><small>Open the complete two-page academic CV without leaving this page.</small></span></summary>
     <div class="cv-v2-frame"><iframe src="/assets/pdf/robin-inho-kee-cv.pdf" title="Robin Inho Kee CV"></iframe></div>
   </details>
 
-  <section class="cv-web-section">
-    <div class="cv-web-heading"><h2>EDUCATION</h2></div>
+  <details class="cv-entry">
+    <summary><h2>Education</h2></summary>
     <div class="cv-web-list">
       <article><div><strong>Ph.D. in Robotics</strong><span>University of Michigan · Aug 2025–Present</span></div><p>Advanced to candidacy in December 2026.<br>Advisors: Prof. Vasileios Tzoumas and Prof. Necmiye Ozay.<br>Draper Scholars Program, with Dr. Begum Cannataro as Draper advisor.</p></article>
       <article><div><strong>M.S. in Mechanical Engineering</strong><span>University of Michigan · Aug 2023–Dec 2024</span></div></article>
       <article><div><strong>B.S. in Mechanical Engineering</strong><span>Yonsei University · Mar 2016–Feb 2022</span></div><p>Mandatory military service: Republic of Korea Air Force, Oct 2020–Jul 2022.</p></article>
     </div>
-  </section>
+  </details>
 
-  <section class="cv-web-section">
-    <div class="cv-web-heading"><h2>RESEARCH EXPERIENCE</h2></div>
+  <details class="cv-entry">
+    <summary><h2>Research Experience</h2></summary>
     <div class="cv-research-grid">
       <article>
         <p class="v2-card-meta">AUG 2025–PRESENT · UNIVERSITY OF MICHIGAN</p>
@@ -73,29 +73,31 @@ cv_pdf: robin-inho-kee-cv.pdf
         <div class="cv-impact-row"><span><strong>56</strong> participants</span><span><strong>51,610</strong> strides for gait estimation</span><span><strong>95.91%</strong> sarcopenia classification accuracy per 20-stride block</span></div>
       </article>
     </div>
-  </section>
+  </details>
 
-  <section class="cv-web-section cv-web-two-col">
-    <div>
-      <h2>TECHNICAL SKILLS</h2>
+  <details class="cv-entry">
+    <summary><h2>Technical Skills</h2></summary>
+    <div class="cv-entry-copy">
       <p><strong>Programming & Tools:</strong> Python, C/C++, MATLAB, PyTorch, Linux, Git</p>
       <p><strong>Robotics & Methods:</strong> ROS/ROS 2, MPC, CBFs, Online Learning, Multi-Robot Coordination</p>
     </div>
-    <div>
-      <h2>TEACHING & SERVICE</h2>
+  </details>
+
+  <details class="cv-entry">
+    <summary><h2>Teaching &amp; Service</h2></summary>
+    <div class="cv-entry-copy">
       <p><strong>Graduate Student Instructor:</strong> AEROSP 740, Online Learning for Single- and Multi-Agent Control · Fall 2026</p>
       <p><strong>Reviewer:</strong> ICRA 2027, CCTA 2026 · <strong>Conference Volunteer:</strong> L4DC 2025</p>
     </div>
-  </section>
+  </details>
 
-  <section class="cv-web-section">
-    <div class="cv-web-heading"><h2>SELECTED AWARDS</h2></div>
+  <details class="cv-entry">
+    <summary><h2>Selected Awards</h2></summary>
     <div class="cv-award-list">
       <span><strong>2025–Present</strong>Draper Scholars Program · Full Ph.D. Fellowship</span>
       <span><strong>2023</strong>SAS Student Paper Award · Korea Data Mining Society</span>
       <span><strong>2020</strong>1st Place · International S.M.A.R.T Startup Competition</span>
       <span><strong>2019, 2020</strong>Academic Highest Honors · Yonsei University</span>
     </div>
-  </section>
-
+  </details>
 </div>
