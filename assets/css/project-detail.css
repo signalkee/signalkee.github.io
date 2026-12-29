@@ -334,3 +334,35 @@ html:has(.figure-viewer[open]) {
     height: 37px;
   }
 }
+
+/* Pair the build with its test, keeping each robot together on small screens. */
+.project-v2 .robot-builds {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 22px;
+  margin: 24px 0;
+}
+.robot-builds section {
+  border-top: 1px solid var(--v2-line);
+  padding-top: 16px;
+}
+.robot-builds h3 {
+  font-size: 1.23rem;
+  margin: 0 0 12px;
+}
+.project-v2 .robot-builds .project-main-figure,
+.project-v2 .robot-builds .project-motion-wrap,
+.project-v2 .robot-builds .caption {
+  margin: 10px 0 0;
+}
+.project-v2 .robot-builds img,
+.project-v2 .robot-builds video {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: contain;
+}
+@media (max-width: 620px) {
+  .project-v2 .robot-builds {
+    grid-template-columns: 1fr;
+  }
+}

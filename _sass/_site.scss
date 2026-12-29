@@ -186,7 +186,6 @@ html[data-theme="dark"] .v2-btn-primary {
 .v2-hero h1 {
   max-width: 780px;
   margin: 0;
-  font-size: clamp(3rem, 6.2vw, 5.5rem);
   line-height: 0.99;
   letter-spacing: -0.06em;
   font-weight: 760;
@@ -263,7 +262,6 @@ html[data-theme="dark"] .v2-btn-primary {
 .research-section-v2-head h2,
 .publications-v2-heading h2 {
   margin: 0;
-  font-size: clamp(2rem, 3.7vw, 3.2rem);
   line-height: 1.06;
   letter-spacing: -0.043em;
 }
@@ -374,7 +372,7 @@ html[data-theme="dark"] .v2-btn-primary {
 .v2-work-art-network strong {
   position: relative;
   z-index: 4;
-  font-size: clamp(2.8rem, 7vw, 5.8rem);
+  font-size: var(--page-title-size);
   letter-spacing: -0.07em;
 }
 .v2-work-art-control {
@@ -507,6 +505,25 @@ html[data-theme="dark"] .v2-btn-primary {
   margin-bottom: 0;
 }
 
+/* Relative units keep browser text scaling intact across page layouts. */
+:root {
+  --page-title-size: clamp(1.75rem, 1.375rem + 1.55vw, 2.5rem);
+  --section-heading-size: clamp(1.375rem, 1.125rem + 0.9vw, 1.875rem);
+}
+.v2-hero h1,
+.v2-page-header .post-title,
+.project-v2-copy h1 {
+  font-size: var(--page-title-size);
+  text-wrap: balance;
+}
+.v2-section-head h2,
+.v2-about-label h2,
+.research-section-v2-head h2,
+.publications-v2-heading h2 {
+  font-size: var(--section-heading-size);
+  text-wrap: balance;
+}
+
 /* Standard page */
 .v2-standard-page {
   padding-top: 76px;
@@ -517,7 +534,6 @@ html[data-theme="dark"] .v2-btn-primary {
 }
 .v2-page-header .post-title {
   margin: 0;
-  font-size: clamp(3rem, 5.3vw, 4.8rem);
   line-height: 1;
   letter-spacing: -0.055em;
   font-weight: 760;
@@ -537,9 +553,10 @@ html[data-theme="dark"] .v2-btn-primary {
   padding: 28px 0 70px;
 }
 .research-principle-v2 h2 {
-  margin: 0 0 18px;
-  font-size: clamp(1.8rem, 3.1vw, 2.55rem);
-  line-height: 1.12;
+  margin: 0;
+  font-size: clamp(1.25rem, 1rem + 0.65vw, 1.5rem);
+  line-height: 1.27;
+  text-wrap: balance;
   letter-spacing: -0.04em;
 }
 .research-principle-v2 > p:last-child {
@@ -558,6 +575,15 @@ html[data-theme="dark"] .v2-btn-primary {
   color: var(--v2-muted);
   font-size: 0.84rem;
 }
+@media (max-width: 620px) {
+  .research-tags-v2 {
+    gap: 6px;
+  }
+  .research-tags-v2 span {
+    padding: 6px 9px;
+    font-size: 0.8rem;
+  }
+}
 .research-section-v2 {
   padding: 64px 0;
   border-top: 1px solid var(--v2-line);
@@ -565,9 +591,6 @@ html[data-theme="dark"] .v2-btn-primary {
 .research-section-v2-head {
   max-width: 760px;
   margin-bottom: 28px;
-}
-.research-section-v2-head h2 {
-  font-size: clamp(1.9rem, 3vw, 2.55rem);
 }
 .projects-v2 .row {
   margin-left: -9px;
@@ -617,7 +640,7 @@ html[data-theme="dark"] .v2-btn-primary {
   color: #fff;
 }
 .project-card-v2-fallback span {
-  font-size: 3rem;
+  font-size: var(--page-title-size);
   font-weight: 760;
   letter-spacing: -0.07em;
 }
@@ -695,7 +718,6 @@ html[data-theme="dark"] .v2-btn-primary {
 }
 .project-v2-copy h1 {
   margin: 0;
-  font-size: clamp(2.7rem, 4.8vw, 4.45rem);
   line-height: 1.025;
   letter-spacing: -0.052em;
   font-weight: 760;
@@ -752,7 +774,7 @@ html[data-theme="dark"] .v2-btn-primary {
   color: #fff;
 }
 .project-v2-cover-fallback span {
-  font-size: clamp(4rem, 10vw, 8rem);
+  font-size: var(--page-title-size);
   font-weight: 800;
   letter-spacing: -0.08em;
   opacity: 0.96;
@@ -941,9 +963,6 @@ html[data-theme="dark"] .v2-btn-primary {
   .v2-hero {
     padding: 40px 0 64px;
   }
-  .v2-hero h1 {
-    font-size: clamp(2.65rem, 13.5vw, 4.1rem);
-  }
   .v2-section {
     padding: 60px 0;
   }
@@ -962,18 +981,12 @@ html[data-theme="dark"] .v2-btn-primary {
   .v2-standard-page {
     padding-top: 52px;
   }
-  .v2-page-header .post-title {
-    font-size: clamp(2.65rem, 13vw, 4rem);
-  }
   .publication-row-v2 {
     grid-template-columns: 1fr;
     gap: 6px;
   }
   .project-v2 {
     padding-top: 38px;
-  }
-  .project-v2-copy h1 {
-    font-size: clamp(2.35rem, 11vw, 3.5rem);
   }
   .project-v2-body {
     padding-top: 50px;
@@ -999,7 +1012,7 @@ html[data-theme="dark"] .v2-btn-primary {
 }
 .cv-v2-overview-copy h2 {
   margin: 0 0 18px;
-  font-size: clamp(2rem, 3.6vw, 3.15rem);
+  font-size: var(--section-heading-size);
   line-height: 1.08;
   letter-spacing: -0.045em;
 }
@@ -1151,22 +1164,13 @@ html[data-theme="dark"] .v2-btn-primary {
 /* Requested refinements ----------------------------------------------------- */
 .v2-hero h1 {
   max-width: 760px;
-  font-size: clamp(2.65rem, 4.8vw, 4.25rem);
   line-height: 1.01;
 }
 
 .v2-page-header .post-title {
-  font-size: clamp(2.45rem, 4.4vw, 3.95rem);
   letter-spacing: -0.048em;
 }
-.v2-section-head h2,
-.v2-about-label h2,
-.research-section-v2-head h2,
-.publications-v2-heading h2 {
-  font-size: clamp(1.8rem, 3.1vw, 2.75rem);
-}
 .project-v2-copy h1 {
-  font-size: clamp(2.15rem, 3.65vw, 3.45rem);
   letter-spacing: -0.045em;
 }
 .project-v2-deck {
@@ -1252,15 +1256,6 @@ html[data-theme="dark"] .v2-btn-primary {
 }
 
 @media (max-width: 620px) {
-  .v2-hero h1 {
-    font-size: clamp(2.35rem, 10.5vw, 3.15rem);
-  }
-  .v2-page-header .post-title {
-    font-size: clamp(2.25rem, 11vw, 3.35rem);
-  }
-  .project-v2-copy h1 {
-    font-size: clamp(2rem, 9.5vw, 3.05rem);
-  }
   .project-v2-body-bleed {
     width: 100%;
   }
@@ -1287,7 +1282,7 @@ html[data-theme="dark"] .v2-btn-primary {
 .cv-web-heading h2,
 .cv-web-two-col h2 {
   margin: 0;
-  font-size: clamp(1.65rem, 2.8vw, 2.35rem);
+  font-size: var(--section-heading-size);
   line-height: 1.1;
   letter-spacing: -0.038em;
 }
@@ -1415,7 +1410,6 @@ body {
 
 .v2-hero h1 {
   max-width: 700px;
-  font-size: clamp(2.25rem, 3.7vw, 3.45rem);
   line-height: 1.02;
 }
 
@@ -1522,8 +1516,8 @@ body {
 }
 
 .research-intro-v2 {
-  gap: 44px;
-  padding: 24px 0 48px;
+  gap: 24px 44px;
+  padding: 0 0 32px;
 }
 
 .research-section-v2,
@@ -1816,10 +1810,6 @@ body {
     padding: 28px 0 44px;
   }
 
-  .v2-hero h1 {
-    font-size: clamp(2rem, 9vw, 2.65rem);
-  }
-
   .v2-hero-visual {
     width: min(68vw, 190px);
   }
@@ -1865,7 +1855,6 @@ body {
 
 .v2-hero h1 {
   max-width: 640px;
-  font-size: clamp(2rem, 3.1vw, 2.95rem);
   line-height: 1.04;
 }
 
@@ -1889,14 +1878,6 @@ body {
   line-height: 1.4;
 }
 
-.v2-page-header .post-title {
-  font-size: clamp(2.15rem, 4.05vw, 3.65rem);
-}
-
-.project-v2-copy h1 {
-  font-size: clamp(2.05rem, 4.05vw, 3.7rem);
-}
-
 .v2-section {
   padding: 47px 0;
 }
@@ -1913,10 +1894,6 @@ body {
 .v2-work-copy,
 .project-card-v2-body {
   padding: 18px;
-}
-
-.research-intro-v2 {
-  padding-bottom: 43px;
 }
 
 .research-section-v2,
@@ -2012,15 +1989,6 @@ body {
 
   .v2-hero h1 {
     max-width: none;
-    font-size: clamp(1.9rem, 7.8vw, 2.3rem);
-  }
-
-  .v2-page-header .post-title {
-    font-size: clamp(2rem, 9.8vw, 3.05rem);
-  }
-
-  .project-v2-copy h1 {
-    font-size: clamp(1.9rem, 8.7vw, 2.8rem);
   }
 
   .v2-hero-visual {
@@ -2343,7 +2311,6 @@ body {
   max-width: 960px;
 }
 .project-v2-hero-text .project-v2-copy h1 {
-  font-size: clamp(2.2rem, 4.2vw, 3.7rem);
   line-height: 1.08;
 }
 .project-results-overview {

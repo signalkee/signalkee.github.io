@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "Autonomous Fire Tracking and Extinguishing Robot"
-description: "A thermal-camera-guided mobile robot for tracking heat sources and autonomous fire suppression."
+description: "A mobile robot that tracks a heat source with a thermal camera, approaches it and aims an extinguisher."
 img: assets/img/roboin-fire/overview.webp
 hero_alt: "Mobile fire suppression robot with a thermal camera"
 importance: 98
@@ -13,43 +13,42 @@ venue: "Yonsei University · Roboin"
 role: "Team lead"
 ---
 
-## Project
+## From thermal sensing to motion
 
-For a senior project in Yonsei's robotics club, our team built a mobile robot that used a thermal camera to detect and track heat sources, approach them, and aim an extinguishing mechanism.
+Our team at Yonsei’s Roboin club built a mobile robot to locate a heat source and approach it. As the robot moved, the thermal camera guided the tracking system and helped align the extinguishing mechanism with the target.
 
-<div class="row">
-  <div class="col-sm mt-3 mt-md-0">{% include figure.liquid loading="lazy" path="assets/img/roboin-fire/development.webp" alt="Robot development" class="img-fluid rounded z-depth-1" %}</div>
-</div>
-
-<div class="project-motion-grid">
 <div class="project-motion-wrap">
   <video class="project-motion" controls preload="none" muted loop playsinline poster="/assets/media/roboin-fire/demo.webp">
     <source src="/assets/media/roboin-fire/demo.mp4" type="video/mp4">
   </video>
-  <p class="caption">Autonomous heat-source tracking and fire-suppression demo.</p>
+  <p class="caption">Watch the robot turn and approach the target on the test course.</p>
 </div>
+
+## Mobility and control tests
+
+<div class="project-motion-grid">
 <div class="project-motion-wrap">
   <video class="project-motion" controls preload="none" muted loop playsinline poster="/assets/media/roboin-fire/stairs.webp">
     <source src="/assets/media/roboin-fire/stairs.mp4" type="video/mp4">
   </video>
-  <p class="caption">Mobility / stair test.</p>
+  <p class="caption">The drive mechanism lifts the chassis over a step.</p>
 </div>
 <div class="project-motion-wrap">
   <video class="project-motion" controls preload="none" muted loop playsinline poster="/assets/media/roboin-fire/communication.webp">
     <source src="/assets/media/roboin-fire/communication.mp4" type="video/mp4">
   </video>
-  <p class="caption">Robot communication and control demo.</p>
+  <p class="caption">Bench testing the robot’s communication and drive controls.</p>
 </div>
 </div>
 
 ## My contribution
 
-I served as team leader and led the hardware/software integration, including mobile-robot control and the heat-source tracking pipeline.
+As team lead, I coordinated hardware and software integration. I worked on the mobile base controller and the heat-source tracking pipeline that guided the robot.
+
+<div class="project-main-figure"><img loading="lazy" src="/assets/img/roboin-fire/development.webp" alt="Development and integration of the mobile fire-extinguishing robot"></div>
 
 ## Recognition
 
-The project received **2nd Prize** in the Robot Open Source Lab competition at Samsung Open Source Conference 2019.
+We won **2nd Prize** in the Robot Open Source Lab competition at Samsung Open Source Conference 2019.
 
-<div class="row">
-  <div class="col-sm mt-3 mt-md-0">{% include figure.liquid loading="lazy" path="assets/img/roboin-fire/soscon.webp" alt="Samsung Open Source Conference" class="img-fluid rounded z-depth-1" %}</div>
-</div>
+<div class="project-main-figure"><img loading="lazy" src="/assets/img/roboin-fire/soscon.webp" alt="Robot Open Source Lab at Samsung Open Source Conference 2019"></div>

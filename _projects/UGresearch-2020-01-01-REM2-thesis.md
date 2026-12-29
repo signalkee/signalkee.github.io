@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "Linear Motor Active Damping for Vibration Reduction in Precision Manufacturing"
-description: "Using direct velocity feedback to suppress resonant vibration in a precision manufacturing test rig."
+description: "Direct velocity feedback reduced the resonance peak of an optical table by 63.7% at 9.8 Hz in the single-mass experiment."
 img: assets/img/rem2/setup.webp
 hero_alt: "Optical table with the accelerometer, moving mass and motor driver labeled"
 importance: 97
@@ -46,12 +46,12 @@ We excited the rig with a shaker and measured the acceleration response over a r
   <video class="project-motion" controls preload="none" muted loop playsinline poster="/assets/media/rem2/final-result.webp">
     <source src="/assets/media/rem2/final-result.mp4" type="video/mp4">
   </video>
-  <p class="caption">Free vibration decay and active damping under excitation at 9.8 and 31.3 Hz.</p>
+  <p class="caption">Watch the oscillations decay after excitation. The right panel shows active damping and the left shows natural decay. Playback is at quarter speed.</p>
 </div>
 
 ## Results
 
-The largest reduction occurred at the table's **9.8 Hz** resonance in the single-mass setup. With the added structure, feedback reduced the response at both measured resonances by more than half.
+We measured the drop in each resonance peak relative to the same setup with feedback off.
 
 <div class="project-stat-grid damping-stats">
   <div class="project-stat"><strong>63.7%</strong><span>1-DOF peak reduction at 9.8 Hz</span></div>
@@ -65,6 +65,10 @@ The largest reduction occurred at the table's **9.8 Hz** resonance in the single
 </div>
 <div class="caption">Frequency responses for the table alone and with the added structure. Solid curves show feedback on, dashed curves show feedback off.</div>
 
+## Takeaway
+
+Adding a second mass introduced a second resonance. With the motor still mounted on the table, feedback from the added structure reduced both measured peaks by more than half.
+
 ## My contribution
 
-I worked on the experimental setup, mechatronic implementation and evaluation in Yonsei University's Research Laboratory of Manufacturing Mechatronics. Our team used the measurements to compare the response of the physical rig with our mechanical models.
+At Yonsei’s Research Laboratory of Manufacturing Mechatronics, I helped build the test rig, integrate the motor and sensing hardware, and evaluate the vibration response. We compared the measurements with our one- and two-mass models.

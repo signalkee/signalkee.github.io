@@ -115,7 +115,7 @@
 }
 .acdc-study h1 {
   margin: 11px auto 14px;
-  font-size: clamp(31px, 3.1vw, 45px);
+  font-size: var(--page-title-size);
   line-height: 1.1;
   max-width: 940px;
 }
@@ -196,7 +196,7 @@
   border-top: 1px solid var(--border);
 }
 .acdc-study h2 {
-  font-size: clamp(26px, 3vw, 35px);
+  font-size: var(--section-heading-size);
   line-height: 1.12;
   margin: 9px 0 13px;
 }
@@ -392,7 +392,7 @@
     padding: 25px 0 19px;
   }
   .acdc-study h1 {
-    font-size: clamp(26px, 6.7vw, 34px);
+    font-size: min(var(--page-title-size), 1.75rem);
   }
   .acdc-study .byline {
     font-size: 14px;
