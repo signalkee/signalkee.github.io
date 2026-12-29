@@ -18,10 +18,6 @@
       <p class="project-v2-deck">{{ page.description }}</p>
     {% endif %}
 
-    {% if page.authors %}
-      <p class="project-authors">{{ page.authors | escape }}</p>
-    {% endif %}
-
     {% if project_venue or project_year or page.role %}
       <div class="project-v2-meta">
         {% if project_venue -%}

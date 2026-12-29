@@ -1,39 +1,10 @@
 <link rel="stylesheet" href="{{ '/assets/css/project-detail.css' | relative_url | bust_file_cache }}">
+{% if page.project_stylesheet %}
+  <link rel="stylesheet" href="{{ page.project_stylesheet | relative_url | bust_file_cache }}">
+{% endif %}
 <script src="{{ '/assets/js/project-detail.js' | relative_url | bust_file_cache }}" defer></script>
 <div class="project-v2">
   {% include project-hero.liquid %}
-
-  {% if page.results_overview %}
-    {% include acdc-results-overview.liquid %}
-  {% endif %}
-
-  {% if page.demo_preview %}
-    <section class="project-demo-v2" aria-labelledby="interactive-demo-title">
-      <a
-        class="project-demo-v2-preview"
-        href="{{ page.demo }}"
-        target="_blank"
-        rel="noopener"
-        aria-label="Try the AC-DC guided demo (opens in a new tab)"
-      >
-        <img
-          src="{{ page.demo_preview | relative_url }}"
-          width="1000"
-          height="594"
-          loading="lazy"
-          alt="A drone surveying a warehouse has two possible targets. The green line shows its choice with shared observations."
-        >
-      </a>
-      <div class="project-demo-v2-copy">
-        <h2 id="interactive-demo-title">Interactive Demo</h2>
-        <p>Watch six drones search two warehouses and see how shared observations change where they fly next.</p>
-        <div class="v2-actions">
-          <a class="v2-btn v2-btn-primary" href="{{ page.demo }}" target="_blank" rel="noopener">Try the guided demo ↗</a>
-          <a class="v2-text-link" href="{{ page.demo_explore }}" target="_blank" rel="noopener">Advanced playground ↗</a>
-        </div>
-      </div>
-    </section>
-  {% endif %}
 
   <article class="project-v2-body">
     {{ include.content }}

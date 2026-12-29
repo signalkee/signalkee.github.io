@@ -92,6 +92,7 @@
   });
   if (viewer.showModal)
     for (const img of root.querySelectorAll("img")) {
+      if (img.closest("[data-figure-crops]")) continue;
       const link = img.closest("a");
       if (link && link.pathname !== new URL(img.src).pathname) continue;
       const trigger = link || img;

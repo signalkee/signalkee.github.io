@@ -1,0 +1,31 @@
+{% assign overview = page.results_overview | relative_url %}
+{% comment %}Show aligned crops from the same 2250 × 1995 paper figure, preserving both original color scales.{% endcomment %}
+<figure class="acdc-figure run-figure" data-figure-crops>
+  <div class="mapgrid">
+    <span></span>
+    <h3>Before the switch<small>99.95 s</small></h3>
+    <h3>Later in the run<small>247.50 s</small></h3>
+    <div class="rowlabel">
+      <strong>Mission priority</strong>
+      <p class="note">Darker blue marks higher priority.</p>
+      <div class="key priority"><img loading="lazy" src="{{ overview }}" alt=""></div>
+      <div class="scale"><span>0</span><span>2.0 × 10⁻⁴ m⁻²</span></div>
+    </div>
+    <div class="map-panel priority early"><img loading="lazy" src="{{ overview }}" alt="Initial mission priority"></div>
+    <div class="map-panel priority later"><img loading="lazy" src="{{ overview }}" alt="Updated mission priority"></div>
+
+    <div class="rowlabel">
+      <strong>Remaining uncertainty</strong>
+      <p class="note">Darker orange marks more uncertainty.</p>
+      <div class="key uncertainty"><img loading="lazy" src="{{ overview }}" alt=""></div>
+      <div class="scale"><span>0</span><span>1.5</span></div>
+    </div>
+    <div class="map-panel uncertainty early"><img loading="lazy" src="{{ overview }}" alt="Uncertainty at 99.95 seconds"></div>
+    <div class="map-panel uncertainty later"><img loading="lazy" src="{{ overview }}" alt="Uncertainty at 247.50 seconds"></div>
+  </div>
+  <figcaption class="caption">
+    Dots mark robot positions. Trails show the previous five seconds. The lower panels pool measurements from all robots for evaluation. The robots
+    continued sensing between snapshots, so the difference includes the effect of additional search.
+    <a target="_blank" rel="noopener" href="{{ overview }}">Original figure and baseline references ↗</a>
+  </figcaption>
+</figure>
