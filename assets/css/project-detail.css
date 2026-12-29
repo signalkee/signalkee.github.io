@@ -1,4 +1,4 @@
-/* Shared project pages, scoped separately from the Research grid and AC-DC. */
+/* Project pages share the header. AC-DC has its own result figures. */
 .project-v2-hero > * {
   min-width: 0;
 }

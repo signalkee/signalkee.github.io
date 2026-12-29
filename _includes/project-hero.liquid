@@ -1,0 +1,101 @@
+{% if page.use_journal_metadata %}
+  {% assign journal_entry = site.data.publications.journals | where: 'project', page.url | first %}
+{% endif %}
+{% assign project_venue = page.venue | default: journal_entry.journal %}
+{% assign project_year = page.year | default: journal_entry.year %}
+{% assign project_paper = page.paper | default: journal_entry.paper %}
+{% unless project_paper %}
+  {% assign project_paper = site.data.publications.conferences | where: 'project', page.url | map: 'paper' | compact | first %}
+{% endunless %}
+
+<a class="v2-back-link" href="{{ '/Researches & Projects/' | relative_url }}">← Research</a>
+
+<header class="project-v2-hero{% if page.hide_hero_image %} project-v2-hero-text{% endif %}">
+  <div class="project-v2-copy">
+    <p class="v2-eyebrow">{{ page.detail_kicker | default: page.kicker | split: ' · ' | first | default: page.category | default: 'PROJECT' }}</p>
+    <h1>{{ page.detail_title | default: page.title }}</h1>
+    {% if page.description %}
+      <p class="project-v2-deck">{{ page.description }}</p>
+    {% endif %}
+
+    {% if page.authors %}
+      <p class="project-authors">{{ page.authors | escape }}</p>
+    {% endif %}
+
+    {% if project_venue or project_year or page.role %}
+      <div class="project-v2-meta">
+        {% if project_venue -%}
+          <span>{{ project_venue }}</span>
+        {%- endif %}
+        {% assign venue_text = project_venue | append: '' %}
+        {% unless venue_text contains project_year %}
+          {% if project_year -%}
+            <span>{{ project_year }}</span>
+          {%- endif %}
+        {% endunless %}
+        {% if page.role -%}
+          <span>{{ page.role }}</span>
+        {%- endif %}
+      </div>
+    {% endif %}
+
+    {% if project_paper or page.arxiv or page.code or page.video or page.project_url or page.demo %}
+      <div class="v2-actions project-v2-actions">
+        {% if page.demo and page.demo_featured -%}
+          <a class="v2-btn v2-btn-primary" href="{{ page.demo }}" target="_blank" rel="noopener">Live Demo ↗</a>
+        {%- endif %}
+        {% if project_paper -%}
+          <a
+            class="v2-btn{% unless page.demo and page.demo_featured %} v2-btn-primary{% endunless %}"
+            href="{{ project_paper }}"
+            target="_blank"
+            rel="noopener"
+            >Paper ↗</a
+          >
+        {%- endif %}
+        {% if page.arxiv -%}
+          <a class="v2-btn" href="{{ page.arxiv }}" target="_blank" rel="noopener">arXiv ↗</a>
+        {%- endif %}
+        {% if page.demo and page.demo_featured != true -%}
+          <a class="v2-btn" href="{{ page.demo }}" target="_blank" rel="noopener">Live Demo ↗</a>
+        {%- endif %}
+        {% if page.code -%}
+          <a class="v2-btn" href="{{ page.code }}" target="_blank" rel="noopener">Code ↗</a>
+        {%- endif %}
+        {% if page.video -%}
+          <a class="v2-btn" href="{{ page.video }}" target="_blank" rel="noopener">Video ↗</a>
+        {%- endif %}
+        {% if page.project_url -%}
+          <a class="v2-btn" href="{{ page.project_url }}" target="_blank" rel="noopener">Project ↗</a>
+        {%- endif %}
+      </div>
+    {% endif %}
+  </div>
+
+  {% unless page.hide_hero_image %}
+    {% if page.hero_video %}
+      <figure class="project-v2-cover project-cover-motion">
+        <video
+          class="project-motion"
+          controls
+          muted
+          playsinline
+          loop
+          preload="none"
+          aria-label="{{ page.hero_alt | escape }}"
+          poster="{{ page.hero_poster | default: page.thumb_poster | relative_url }}"
+        >
+          <source src="{{ page.hero_video | relative_url }}" type="video/mp4">
+        </video>
+      </figure>
+    {% elsif page.img %}
+      <figure class="project-v2-cover project-cover-fit">
+        <img src="{{ page.img | relative_url }}" alt="{{ page.hero_alt | default: page.title | escape }}" loading="eager">
+      </figure>
+    {% else %}
+      <div class="project-v2-cover project-v2-cover-fallback" aria-hidden="true">
+        <span>{{ page.cover_label | default: page.title | slice: 0, 8 | upcase }}</span>
+      </div>
+    {% endif %}
+  {% endunless %}
+</header>

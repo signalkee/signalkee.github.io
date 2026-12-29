@@ -1,6 +1,9 @@
 ---
 layout: acdc
-card_previews: true
+detail_title: "AC-DC: Adaptive Communication for Multi-Robot Search"
+authors: "Robin Inho Kee, Begum Cannataro, Vasileios Tzoumas"
+hero_video: assets/media/ac-dc/card.mp4
+hero_alt: "Six drones share observations while searching two warehouses."
 title: "AC-DC: Adaptive Communication for Scalable Dynamic Average Consensus"
 description: "Adaptive peer-to-peer communication for multi-robot ergodic search under finite range, finite rate, and receiver-side interference."
 card_label: "arXiv 2026 · Multi-Robot Systems"
@@ -19,7 +22,6 @@ demo: https://signalkee.github.io/acdc-playground/depot.html
 demo_explore: https://signalkee.github.io/acdc-playground/?mode=explore
 demo_preview: assets/img/ac-dc/warehouse-coordination.webp
 demo_featured: true
-hide_hero_image: true
 results_overview: assets/img/ac-dc/qualitative-overview.png
 img: assets/img/ac-dc/summary.webp
 metrics:

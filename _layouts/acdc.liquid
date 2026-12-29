@@ -1,40 +1,21 @@
 ---
 layout: default
 ---
+<link rel="stylesheet" href="{{ '/assets/css/project-detail.css' | relative_url | bust_file_cache }}">
+<script src="{{ '/assets/js/project-detail.js' | relative_url | bust_file_cache }}" defer></script>
 <link rel="stylesheet" href="{{ '/assets/css/acdc.css' | relative_url | bust_file_cache }}">
 {% assign overview = page.results_overview | relative_url %}
 {% assign curves = '/assets/img/ac-dc/representative-results.webp' | relative_url %}
 {% capture arrow %}<svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13L13 3M4 3H13V12" stroke="currentColor" fill="none" stroke-width="1.8"/></svg>{% endcapture %}
+<div class="project-v2">
+  {% include project-hero.liquid %}
+</div>
 <article class="acdc-study">
-  <header class="intro">
-    <p class="eyebrow">Multi-robot search · Preprint {{ page.year }}</p>
-    <h1>{{ page.title | escape }} in Multi-Robot Ergodic Search</h1>
-    <p class="byline"><b>Robin Inho Kee</b> <span>Begum Cannataro</span> <span>Vasileios Tzoumas</span></p>
-    <div class="links">
-      <a target="_blank" rel="noopener" href="{{ page.demo }}">Live Demo{{ arrow }}</a
-      ><a target="_blank" rel="noopener" href="{{ page.paper }}">Paper{{ arrow }}</a
-      ><a target="_blank" rel="noopener" href="{{ page.arxiv }}">arXiv{{ arrow }}</a>
-    </div>
-  </header>
-  <div class="reel">
-    <video
-      class="card-preview"
-      muted
-      loop
-      playsinline
-      preload="none"
-      poster="{{ page.thumb_poster | relative_url }}"
-      data-src="{{ page.thumb_video | relative_url }}"
-      aria-label="warehouse search demo"
-    ></video>
-    <button type="button" hidden aria-label="Play warehouse search demo"><span class="resume">Play</span><span class="pause">Pause</span></button>
-  </div>
   <div class="subtitle">
-    <p>Six drones share updates as they search. Amber fades with sensing. Mint lines mark exchanges. This demo uses a simplified controller.</p>
+    <p>In this simplified demo, amber fades as drones scan. Mint lines show data exchanges.</p>
     <a target="_blank" rel="noopener" href="{{ page.demo_explore }}">Advanced playground{{ arrow }}</a>
   </div>
   <section id="motivation">
-    <p class="eyebrow">01 / Motivation</p>
     <h2>Why adaptive communication?</h2>
     <p class="lead">
       When one drone scans a warehouse aisle, that update can help a teammate decide where to fly next. Limited radio range, bandwidth, and
@@ -43,7 +24,6 @@ layout: default
     </p>
   </section>
   <section id="proof">
-    <p class="eyebrow">02 / Paper results</p>
     <h2>Lower uncertainty with less communication</h2>
     <p class="lead">
       AC-DC achieved the lowest mean search uncertainty and communication payload among the three decentralized methods in all 12 settings. Each
@@ -74,7 +54,6 @@ layout: default
     </p>
   </section>
   <section>
-    <p class="eyebrow">03 / Method</p>
     <h2>What makes an exchange useful?</h2>
     <p class="lead">
       Robots need to know where the team has searched and what it has sensed. Under limited radio range, rate and interference, each robot makes three
@@ -110,7 +89,6 @@ layout: default
     </details>
   </section>
   <section id="trial">
-    <p class="eyebrow">04 / One representative run</p>
     <h2>When the search priority shifts</h2>
     <p class="lead">At 100 s, the search priority changes. These snapshots follow the same 11 robots in a 450 × 450 m area.</p>
     {% comment %}Show aligned crops from the same 2250 × 1995 paper figure, preserving both original color scales.{% endcomment %}
@@ -147,7 +125,6 @@ layout: default
     </p>
   </section>
   <section>
-    <p class="eyebrow">05 / Across the team sizes</p>
     <h2>How uncertainty changes over time</h2>
     <p class="lead">
       The main study spans four densities and three map sizes, with up to 80 robots. The curves show normalized priority-weighted remaining variance.
@@ -173,13 +150,15 @@ layout: default
     </details>
   </section>
   <section id="takeaway">
-    <p class="eyebrow">06 / Conclusion</p>
     <h2>Takeaway</h2>
     <p class="lead">
       Communication shapes where robots search next. By adapting exchanges to where robots have been and what they have sensed, AC-DC achieved lower
       mean search uncertainty with less communication than PP-ACDC and ADMM-DAC in all 12 settings.
     </p>
   </section>
+  <p class="reference">
+    <a target="_blank" rel="noopener" href="{{ page.arxiv }}">{{ page.title | escape }} in Multi-Robot Ergodic Search{{ arrow }}</a>
+  </p>
   <footer>
     <a target="_blank" rel="noopener" href="{{ page.paper }}">Read the paper{{ arrow }}</a
     ><a target="_blank" rel="noopener" href="{{ page.demo }}">Try the live demo{{ arrow }}</a>
