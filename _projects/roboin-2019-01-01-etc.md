@@ -32,7 +32,7 @@ Roboin was where I learned to build complete robotic systems from hardware upwar
   <video class="project-motion" controls preload="none" muted loop playsinline poster="/assets/media/roboin/self-balancing.webp">
     <source src="/assets/media/roboin/self-balancing.mp4" type="video/mp4">
   </video>
-  <p class="caption">After I let go, the robot wobbles and tips over. I never got this prototype to balance on its own.</p>
+  <p class="caption">An early balance test. I was working on stabilizing the robot as it rocked back and forth after release.</p>
 </div>
 </section>
 <section><h3>Embedded mobile robot</h3>

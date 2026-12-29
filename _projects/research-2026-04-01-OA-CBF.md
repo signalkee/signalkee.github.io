@@ -1,6 +1,7 @@
 ---
 layout: page
 title: "Online Adaptive Control Barrier Functions"
+detail_description: "I integrated the learning and control components of OA-CBF and evaluated how it adapts safety parameters across five nonlinear systems."
 description: "Runtime CBF parameter adaptation under epistemic and aleatoric uncertainty, with local finite-horizon validation and task-progress-aware selection."
 img: assets/img/oa-cbf/overview.webp
 hero_alt: "Simulated VTOL landing with online CBF parameter updates"

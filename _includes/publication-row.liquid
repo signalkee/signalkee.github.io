@@ -9,7 +9,10 @@
     <h3>{{ pub.title }}</h3>
     <p class="publication-row-v2-authors">{{ authors }}</p>
     <p class="publication-row-v2-venue">
-      {% if pub.status %}{{ pub.status }}{% elsif pub.journal %}{{ pub.journal }}{% elsif pub.conference %}{{ pub.conference }}{% endif %}
+      {% assign venue = pub.journal | default: pub.conference %}
+      {{ venue -}}
+      {%- if venue and pub.status %} · {% endif -%}
+      {{ pub.status }}
       {% if pub.award -%}
         <span class="publication-award">{{ pub.award }}</span>
       {%- endif %}

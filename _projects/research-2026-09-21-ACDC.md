@@ -5,6 +5,7 @@ detail_title: "AC-DC: Adaptive Communication for Multi-Robot Search"
 hero_video: assets/media/ac-dc/card.mp4
 hero_alt: "Six drones share observations while searching two warehouses."
 title: "AC-DC: Adaptive Communication for Scalable Dynamic Average Consensus"
+detail_description: "I designed and implemented AC-DC so robots can coordinate a search by deciding what to share, when to send it, and whom to contact."
 description: "Adaptive peer-to-peer communication for multi-robot ergodic search under finite range, finite rate, and receiver-side interference."
 card_label: "arXiv 2026 · Multi-Robot Systems"
 thumb_video: assets/media/ac-dc/card.mp4

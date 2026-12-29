@@ -14,8 +14,9 @@
   <div class="project-v2-copy">
     <p class="v2-eyebrow">{{ page.detail_kicker | default: page.kicker | split: ' · ' | first | default: page.category | default: 'PROJECT' }}</p>
     <h1>{{ page.detail_title | default: page.title }}</h1>
-    {% if page.description %}
-      <p class="project-v2-deck">{{ page.description }}</p>
+    {% assign overview = page.detail_description | default: page.description %}
+    {% if overview %}
+      <p class="project-v2-deck">{{ overview }}</p>
     {% endif %}
 
     {% if project_venue or project_year or page.role %}
@@ -29,6 +30,9 @@
             <span>{{ project_year }}</span>
           {%- endif %}
         {% endunless %}
+        {% if journal_entry.status -%}
+          <span>{{ journal_entry.status }}</span>
+        {%- endif %}
         {% if page.role -%}
           <span>{{ page.role }}</span>
         {%- endif %}

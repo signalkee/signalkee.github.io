@@ -1,6 +1,7 @@
 ---
 layout: default
 ---
+{% assign acdc = site.projects | where: 'demo_featured', true | first %}
 <div class="robin-home">
   <section class="v2-hero" aria-labelledby="hero-title">
     <div class="v2-hero-background" aria-hidden="true"></div>
@@ -14,11 +15,14 @@ layout: default
 
       <div class="v2-actions">
         <a class="v2-btn v2-btn-primary" href="{{ '/Researches & Projects/' | relative_url }}">Explore research</a>
+        {% if acdc.demo %}
+          <a class="v2-btn" href="{{ acdc.demo }}" target="_blank" rel="noopener" aria-label="AC-DC Live Demo (opens in a new tab)">Live Demo ↗</a>
+        {% endif %}
         <a class="v2-btn" href="{{ '/Publications/' | relative_url }}">Publications</a>
         <a class="v2-btn" href="{{ '/CV/' | relative_url }}">CV</a>
       </div>
 
-      <div class="v2-inline-links" aria-label="External profiles">
+      <div class="v2-inline-links" aria-label="Profiles and contact">
         {% if site.scholar_userid -%}
           <a href="https://scholar.google.com/citations?user={{ site.scholar_userid }}" target="_blank" rel="noopener">Google Scholar ↗</a>
         {%- endif %}
@@ -27,6 +31,9 @@ layout: default
         {%- endif %}
         {% if site.linkedin_username -%}
           <a href="https://www.linkedin.com/in/{{ site.linkedin_username }}/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        {%- endif %}
+        {% if site.email -%}
+          <a href="mailto:{{ site.email | escape }}">Email ↗</a>
         {%- endif %}
       </div>
     </div>
@@ -42,65 +49,6 @@ layout: default
     </div>
   </section>
 
-  <section class="v2-section v2-news-section" aria-labelledby="news-title">
-    <div class="v2-news-head">
-      <h2 id="news-title" class="v2-news-label">RECENT NEWS</h2>
-    </div>
-
-    <div class="v2-news-list">
-      {% for item in site.data.news limit: 5 %}
-        <article class="v2-news-row">
-          <time class="v2-news-date" datetime="{{ item.datetime }}">{{ item.date }}</time>
-          <div class="v2-news-copy">{{ item.text | markdownify }}</div>
-        </article>
-      {% endfor %}
-    </div>
-
-    {% if site.data.news.size > 5 %}
-      <details class="v2-news-more">
-        <summary>
-          <span class="v2-news-more-closed">Show earlier news ↓</span>
-          <span class="v2-news-more-open">Hide earlier news ↑</span>
-        </summary>
-        <div class="v2-news-list v2-news-list-older">
-          {% for item in site.data.news offset: 5 %}
-            <article class="v2-news-row">
-              <time class="v2-news-date" datetime="{{ item.datetime }}">{{ item.date }}</time>
-              <div class="v2-news-copy">{{ item.text | markdownify }}</div>
-            </article>
-          {% endfor %}
-        </div>
-      </details>
-    {% endif %}
-  </section>
-
-  <section class="v2-section" aria-labelledby="focus-title">
-    <div class="v2-section-head v2-section-head-single">
-      <div>
-        <p class="v2-eyebrow">RESEARCH FOCUS</p>
-        <h2 id="focus-title">Selective communication, mission-aware reasoning, and prediction-guided execution.</h2>
-      </div>
-    </div>
-
-    <div class="v2-focus-grid">
-      <article class="v2-focus-card">
-        <span class="v2-focus-index">01</span>
-        <h3>Selective communication</h3>
-        <p>Prioritize useful information across the team: who should communicate, when, and what should be exchanged.</p>
-      </article>
-      <article class="v2-focus-card">
-        <span class="v2-focus-index">02</span>
-        <h3>Mission-aware reasoning</h3>
-        <p>Connect observations and mission context to the information and decisions that matter for the team.</p>
-      </article>
-      <article class="v2-focus-card">
-        <span class="v2-focus-index">03</span>
-        <h3>Prediction-guided execution</h3>
-        <p>Compare candidate actions using predicted downstream communication, task, and risk outcomes.</p>
-      </article>
-    </div>
-  </section>
-
   <section class="v2-section" aria-labelledby="work-title">
     <div class="v2-section-head v2-section-head-row">
       <div>
@@ -110,7 +58,6 @@ layout: default
       <a class="v2-text-link" href="{{ '/Researches & Projects/' | relative_url }}">View all research →</a>
     </div>
 
-    {% assign acdc = site.projects | where: 'demo_featured', true | first %}
     {% assign icra = site.projects | where: 'url', '/projects/research-2024-02-01-Panagou-ICRA/' | first %}
     {% assign oa_cbf = site.projects | where: 'url', '/projects/research-2026-04-01-OA-CBF/' | first %}
     <div class="v2-featured-work">
@@ -151,6 +98,66 @@ layout: default
           <p>Query and validate CBF parameters online under epistemic and aleatoric uncertainty.</p>
           {% include project-card-links.liquid project=oa_cbf %}
         </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="v2-section v2-news-section" aria-labelledby="news-title">
+    <div class="v2-news-head">
+      <h2 id="news-title" class="v2-news-label">RECENT NEWS</h2>
+    </div>
+
+    {% assign visible_news = 3 %}
+    <div class="v2-news-list">
+      {% for item in site.data.news limit: visible_news %}
+        <article class="v2-news-row">
+          <time class="v2-news-date" datetime="{{ item.datetime }}">{{ item.date }}</time>
+          <div class="v2-news-copy">{{ item.text | markdownify }}</div>
+        </article>
+      {% endfor %}
+    </div>
+
+    {% if site.data.news.size > visible_news %}
+      <details class="v2-news-more">
+        <summary>
+          <span class="v2-news-more-closed">Show earlier news ↓</span>
+          <span class="v2-news-more-open">Hide earlier news ↑</span>
+        </summary>
+        <div class="v2-news-list v2-news-list-older">
+          {% for item in site.data.news offset: visible_news %}
+            <article class="v2-news-row">
+              <time class="v2-news-date" datetime="{{ item.datetime }}">{{ item.date }}</time>
+              <div class="v2-news-copy">{{ item.text | markdownify }}</div>
+            </article>
+          {% endfor %}
+        </div>
+      </details>
+    {% endif %}
+  </section>
+
+  <section class="v2-section" aria-labelledby="focus-title">
+    <div class="v2-section-head v2-section-head-single">
+      <div>
+        <p class="v2-eyebrow">RESEARCH FOCUS</p>
+        <h2 id="focus-title">Selective communication, mission-aware reasoning, and prediction-guided execution.</h2>
+      </div>
+    </div>
+
+    <div class="v2-focus-grid">
+      <article class="v2-focus-card">
+        <span class="v2-focus-index">01</span>
+        <h3>Selective communication</h3>
+        <p>Prioritize useful information across the team: who should communicate, when, and what should be exchanged.</p>
+      </article>
+      <article class="v2-focus-card">
+        <span class="v2-focus-index">02</span>
+        <h3>Mission-aware reasoning</h3>
+        <p>Connect observations and mission context to the information and decisions that matter for the team.</p>
+      </article>
+      <article class="v2-focus-card">
+        <span class="v2-focus-index">03</span>
+        <h3>Prediction-guided execution</h3>
+        <p>Compare candidate actions using predicted downstream communication, task, and risk outcomes.</p>
       </article>
     </div>
   </section>

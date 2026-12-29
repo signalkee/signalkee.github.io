@@ -14,7 +14,7 @@ nav_order: 2
     <h2>How should robot teams understand what matters, share it selectively, and act using predicted consequences?</h2>
   </div>
   <div class="research-tags-v2" aria-label="Research areas">
-    <span>Multi-Robot Autonomy</span><span>Selective Communication</span><span>Mission-Aware Reasoning</span><span>Prediction-Guided Execution</span><span>Safe Autonomy</span><span>Learning & Control</span>
+    <span>Multi-Robot Autonomy</span><span>Selective Communication</span><span class="secondary-area">Mission-Aware Reasoning</span><span class="secondary-area">Prediction-Guided Execution</span><span>Safe Autonomy</span><span class="secondary-area">Learning & Control</span>
   </div>
 </div>
 
