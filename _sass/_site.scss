@@ -1100,20 +1100,25 @@ html[data-theme="dark"] .v2-btn-primary {
   font-size: 0.78rem;
   font-weight: 700;
 }
-.cv-v2-embed {
+.cv-v2-embed,
+.cv-entry {
   border-top: 1px solid var(--v2-line);
+}
+.cv-entry:last-child {
   border-bottom: 1px solid var(--v2-line);
 }
-.cv-v2-embed summary {
+.cv-v2-embed summary,
+.cv-entry summary {
   display: flex;
   justify-content: space-between;
   gap: 24px;
   align-items: center;
-  padding: 24px 0;
+  padding: 18px 0;
   cursor: pointer;
   list-style: none;
 }
-.cv-v2-embed summary::-webkit-details-marker {
+.cv-v2-embed summary::-webkit-details-marker,
+.cv-entry summary::-webkit-details-marker {
   display: none;
 }
 .cv-v2-embed summary span:first-child {
@@ -1276,20 +1281,33 @@ html[data-theme="dark"] .v2-btn-primary {
   font-size: 0.82rem;
   text-align: right;
 }
-.cv-web-section {
-  padding: 62px 0;
-  border-top: 1px solid var(--v2-line);
-}
-.cv-web-heading {
-  max-width: 760px;
-  margin-bottom: 28px;
-}
-.cv-web-heading h2,
-.cv-web-two-col h2 {
+.cv-entry h2 {
   margin: 0;
-  font-size: var(--section-heading-size);
-  line-height: 1.1;
-  letter-spacing: -0.038em;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--global-text-color);
+}
+.cv-entry > :last-child:not(summary) {
+  padding-bottom: 20px;
+}
+.cv-v2 details > summary::after {
+  content: "";
+  flex: none;
+  width: 9px;
+  height: 9px;
+  margin: 0 6px 4px 0;
+  border: solid var(--global-theme-color);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.cv-v2 details[open] > summary::after {
+  margin-block: 4px 0;
+  transform: rotate(225deg);
+}
+.cv-v2 summary:focus-visible {
+  outline: 2px solid var(--global-theme-color);
+  outline-offset: 2px;
 }
 .cv-web-list {
   display: grid;
@@ -1354,12 +1372,7 @@ html[data-theme="dark"] .v2-btn-primary {
   color: var(--global-theme-color);
   font-size: 0.88rem;
 }
-.cv-web-two-col {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 54px;
-}
-.cv-web-two-col p:not(.v2-eyebrow) {
+.cv-entry-copy p {
   color: var(--v2-muted);
   font-size: 0.92rem;
 }
@@ -1383,7 +1396,6 @@ html[data-theme="dark"] .v2-btn-primary {
 @media (max-width: 760px) {
   .cv-web-list article,
   .cv-research-grid,
-  .cv-web-two-col,
   .cv-award-list {
     grid-template-columns: 1fr;
   }
@@ -1525,13 +1537,11 @@ body {
   padding: 0 0 32px;
 }
 
-.research-section-v2,
-.cv-web-section {
+.research-section-v2 {
   padding: 44px 0;
 }
 
-.research-section-v2-head,
-.cv-web-heading {
+.research-section-v2-head {
   margin-bottom: 22px;
 }
 
@@ -1779,10 +1789,6 @@ body {
   padding: 10px 0;
 }
 
-.cv-v2-embed summary {
-  padding: 18px 0;
-}
-
 @media (max-width: 900px) {
   .v2-hero {
     gap: 30px;
@@ -1820,8 +1826,7 @@ body {
     margin-bottom: 32px;
   }
 
-  .research-section-v2,
-  .cv-web-section {
+  .research-section-v2 {
     padding: 36px 0;
   }
 
@@ -1890,13 +1895,11 @@ body {
   padding: 18px;
 }
 
-.research-section-v2,
-.cv-web-section {
+.research-section-v2 {
   padding: 38px 0;
 }
 
-.research-section-v2-head,
-.cv-web-heading {
+.research-section-v2-head {
   margin-bottom: 19px;
 }
 
@@ -1985,12 +1988,10 @@ body {
     max-width: none;
   }
   .v2-hero .v2-actions {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    max-width: 360px;
+    gap: 8px;
   }
   .v2-hero .v2-btn {
-    padding-inline: 6px;
+    padding-inline: clamp(6px, 3vw, 16px);
   }
   .v2-inline-links {
     gap: 8px 12px;
@@ -2018,8 +2019,7 @@ body {
     padding: 17px;
   }
 
-  .research-section-v2,
-  .cv-web-section {
+  .research-section-v2 {
     padding: 29px 0;
   }
 
@@ -2247,11 +2247,6 @@ body {
   max-width: 860px;
 }
 
-.cv-web-heading h2,
-.cv-web-two-col > div > h2 {
-  text-transform: uppercase;
-}
-
 /* AC-DC demo entry points */
 .v2-demo-badge {
   display: inline-block;
@@ -2327,6 +2322,10 @@ html[data-theme="dark"] .robin-home .v2-hero-background::after {
 }
 
 @media (max-width: 382px) {
+  .v2-hero .v2-btn {
+    padding-inline: 6px;
+    font-size: 0.85rem;
+  }
   .v2-inline-links {
     display: grid;
     grid-template-columns: repeat(2, max-content);
