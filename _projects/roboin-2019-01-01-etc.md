@@ -32,7 +32,7 @@ Roboin was where I learned to build complete robotic systems from hardware upwar
   <video class="project-motion" controls preload="none" muted loop playsinline poster="/assets/media/roboin/self-balancing.webp">
     <source src="/assets/media/roboin/self-balancing.mp4" type="video/mp4">
   </video>
-  <p class="caption">A bench test shows what happens when the robot is released from support.</p>
+  <p class="caption">After I let go, the robot wobbles and tips over. I never got this prototype to balance on its own.</p>
 </div>
 </section>
 <section><h3>Embedded mobile robot</h3>
@@ -50,10 +50,6 @@ Roboin was where I learned to build complete robotic systems from hardware upwar
   </video>
   <p class="caption">A camera sends a live view of the workspace to a laptop.</p>
 </div>
-</section>
-<section><h3>Line tracer</h3>
-<div class="project-main-figure"><img loading="lazy" src="/assets/img/roboin/line-tracer.webp" alt="Line tracer hardware"></div>
-<p class="caption">This platform uses onboard sensing to follow a line on the ground.</p>
 </section>
 </div>
 

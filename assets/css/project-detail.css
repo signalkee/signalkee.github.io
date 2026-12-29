@@ -35,6 +35,16 @@
   max-width: 100%;
   height: auto;
 }
+/* Keep side-by-side experiments and dense plots at their available width. */
+.project-v2 .project-v2-body > .project-motion-wrap,
+.project-v2 .project-v2-body > .project-main-figure:not(.wide-figure) {
+  max-width: 660px;
+  margin-inline: auto;
+}
+.project-v2 .project-v2-body > .project-motion-wrap.compact-figure,
+.project-v2 .project-v2-body > .project-main-figure.compact-figure {
+  max-width: 580px;
+}
 .project-v2 .caption,
 .project-v2 figcaption {
   color: var(--v2-muted);
@@ -177,6 +187,12 @@
   color: white;
   background: #071d36df;
   line-height: 1;
+}
+/* Keep the controls clear of plots and experiments in standalone clips. */
+.project-v2-body > .project-motion-wrap .film-tools {
+  position: static;
+  width: fit-content;
+  margin: 8px auto 0;
 }
 .project-v2 .film-tools button,
 .figure-viewer button {

@@ -4,6 +4,9 @@
 {% assign project_venue = page.venue | default: journal_entry.journal %}
 {% assign project_year = page.year | default: journal_entry.year %}
 {% assign project_paper = page.paper | default: journal_entry.paper %}
+{% unless project_paper %}
+  {% assign project_paper = site.data.publications.conferences | where: 'project', page.url | map: 'paper' | compact | first %}
+{% endunless %}
 
 <link rel="stylesheet" href="{{ '/assets/css/project-detail.css' | relative_url | bust_file_cache }}">
 <script src="{{ '/assets/js/project-detail.js' | relative_url | bust_file_cache }}" defer></script>

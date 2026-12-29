@@ -42,11 +42,11 @@ Adding a **12 kg structure** introduced a second degree of freedom (2-DOF). The 
 
 We excited the rig with a shaker and measured the acceleration response over a range of frequencies. Comparing the peaks with feedback switched on and off let us isolate the effect of active damping.
 
-<div class="project-motion-wrap">
-  <video class="project-motion" controls preload="none" muted loop playsinline poster="/assets/media/rem2/final-result.webp">
-    <source src="/assets/media/rem2/final-result.mp4" type="video/mp4">
+<div class="project-motion-wrap compact-figure">
+  <video class="project-motion" controls preload="none" muted loop playsinline poster="/assets/media/rem2/damping-comparison.webp">
+    <source src="/assets/media/rem2/damping-comparison.mp4" type="video/mp4">
   </video>
-  <p class="caption">Watch the oscillations decay after excitation. The right panel shows active damping and the left shows natural decay. Playback is at quarter speed.</p>
+  <p class="caption">Once the shaker stops, the oscillations die out faster with active damping (right) than with natural decay (left). Red and white traces show non-collocated and collocated measurements, respectively. Playback is at half speed.</p>
 </div>
 
 ## Results

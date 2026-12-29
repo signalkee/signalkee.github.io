@@ -35,7 +35,7 @@ We converted short recordings into **Mel spectrograms** that show how energy in 
 
 We trained a convolutional network on triplets of sounds. For each reference sound, the training objective pulled a recording from the same class closer and pushed a different class farther away.
 
-<div class="project-main-figure">
+<div class="project-main-figure wide-figure">
   <img src="/assets/img/softcomp/few-shot-overview.webp" loading="lazy" alt="Recordings become Mel spectrograms, then a shared convolutional encoder learns to separate noise classes using triplet loss.">
 </div>
 
@@ -68,7 +68,7 @@ We evaluated nine noise classes with 10-fold cross-validation. In the **one-shot
 
 As new noise classes arrive, retraining on all past recordings becomes expensive. We used clustering to choose how many prototypes each class needed, then stored recordings near those prototypes. During later training, the model revisited those examples alongside new sounds.
 
-<div class="project-main-figure">
+<div class="project-main-figure wide-figure">
   <img src="/assets/img/softcomp/continual-learning-overview.webp" loading="lazy" alt="A sequence of classification tasks with prototype-based sample selection and a memory of representative past recordings.">
 </div>
 

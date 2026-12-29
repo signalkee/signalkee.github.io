@@ -1,7 +1,7 @@
 ---
 layout: page
-title: "Learning-Accelerated Time Shift Governor for Spacecraft Rendezvous"
-description: "Constraint-aware spacecraft rendezvous and docking using a learning-accelerated Time Shift Governor."
+title: "Constraint-Aware Learning for Spacecraft Rendezvous"
+description: "A neural network predicts how far to shift the reference trajectory. A Time Shift Governor checks the approach against mission constraints."
 img: assets/img/scitech-2025/closed-loop.webp
 hero_alt: "Simulated spacecraft approach to a moving target"
 hero_video: assets/media/scitech-2025/card.mp4
@@ -16,7 +16,6 @@ year: "2025"
 sort_date: "2025-01-01"
 venue: "AIAA SciTech Forum"
 role: "Co-first author"
-paper: /assets/pdf/scitech-2025-ltsg.pdf
 arxiv: https://arxiv.org/abs/2412.05748
 ---
 
@@ -24,9 +23,11 @@ arxiv: https://arxiv.org/abs/2412.05748
 
 Spacecraft rendezvous and docking must satisfy line-of-sight, thrust, and approach constraints while still converging efficiently to the target. A Time Shift Governor (TSG) can enforce these constraints by modifying the commanded reference trajectory, but repeatedly computing the appropriate time shift can be expensive.
 
-## Learning-assisted reference generation
+## What does the network learn?
 
-We developed a **learning-accelerated Time Shift Governor** for rendezvous and docking in both low-Earth and elliptical orbits. An LSTM predicts the time-shift parameter from recent Chief and Deputy spacecraft states, and the governor verifies that prediction online. If it fails the check, the governor falls back to a bisection search.
+We trained an LSTM on simulated rendezvous trajectories to predict the time shift that a conventional TSG computes by bisection. The inputs are recent states of the two spacecraft. The training loss penalizes errors more heavily when the predicted shift is too small in magnitude and could lead to a constraint violation.
+
+Before using the prediction, the **learning-based Time Shift Governor (L-TSG)** simulates the approach and checks the known constraints. If the prediction fails this check, the governor falls back to bisection.
 
 <div class="row">
   <div class="col-sm mt-3 mt-md-0">
@@ -54,7 +55,7 @@ The learned predictor reduced mean computation time per time-shift calculation b
 <tr><th scope="rowgroup" rowspan="2">Molniya</th><td>TSG</td><td>85.2</td><td>0.3558</td></tr>
 <tr class="study-focus"><td>L-TSG</td><td>25.6</td><td>0.9889</td></tr>
 </tbody></table>
-<div class="caption">Table 5 of the <a href="/assets/pdf/scitech-2025-ltsg.pdf#page=14">SciTech paper</a>. Times refer to computing the reference shift. ΔV covers the maneuver.</div>
+<div class="caption">Table 5 of the <a href="https://arxiv.org/pdf/2412.05748#page=14">SciTech paper</a>. Times refer to computing the reference shift. ΔV covers the maneuver.</div>
 
 ## Constraint satisfaction
 
