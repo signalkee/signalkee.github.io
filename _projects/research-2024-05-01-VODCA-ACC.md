@@ -1,6 +1,7 @@
 ---
 layout: page
 title: "Time Shift Governor-Guided MPC-CBF for Safe Adaptive Cruise Control"
+detail_description: "How can a car follow a lead vehicle that suddenly slows or reverses while avoiding moving obstacles on a curved road?"
 description: "Reference adaptation, MPC, and relaxed Collision Cone CBFs for adaptive cruise control with rapidly changing lead-vehicle behavior and moving obstacles."
 img: assets/img/ccta-2025/control-architecture.webp
 hero_alt: "Feedback loop from the time shift governor to the MPC controller"

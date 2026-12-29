@@ -1,6 +1,7 @@
 ---
 layout: page
 title: "Online Adaptive Input-Constrained Control Barrier Functions"
+detail_description: "I built a probabilistic ensemble to predict navigation performance and risk, then integrated uncertainty checks into the controller’s online parameter selection."
 description: "Uncertainty-aware online adaptation of ICCBF parameters for safe, input-constrained robot navigation."
 img: assets/img/icra-2025/overview.webp
 hero_alt: "Robot navigation shown alongside the corresponding simulation"

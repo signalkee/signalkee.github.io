@@ -1,6 +1,7 @@
 ---
 layout: page
 title: "Constraint-Aware Learning for Spacecraft Rendezvous"
+detail_description: "I built an LSTM to predict the time shift for spacecraft rendezvous. It sped up the calculation in both simulated orbits, though the maneuvers required more ΔV."
 description: "A neural network predicts how far to shift the reference trajectory. A Time Shift Governor checks the approach against mission constraints."
 img: assets/img/scitech-2025/closed-loop.webp
 hero_alt: "Simulated spacecraft approach to a moving target"

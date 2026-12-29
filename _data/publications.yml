@@ -1,21 +1,21 @@
 under_review:
   - authors: "Robin Inho Kee, Begum Cannataro, Vasileios Tzoumas"
     title: "AC-DC: Adaptive Communication for Scalable Dynamic Average Consensus in Multi-Robot Ergodic Search"
-    status: "Preprint · Submitted"
+    status: "Submitted · Preprint"
     year: "2026"
     arxiv: "https://arxiv.org/abs/2609.24702"
     project: "/projects/research-2026-09-21-ACDC/"
 
   - authors: "Taekyung Kim, Robin Inho Kee, Dimitra Panagou"
     title: "Learning to Adapt Control Barrier Functions Under Epistemic and Aleatoric Uncertainty"
-    status: "Preprint / under review"
+    status: "Under review · Preprint"
     year: "2026"
     arxiv: "https://arxiv.org/abs/2504.03038"
     project: "/projects/research-2026-04-01-OA-CBF/"
 
   - authors: "Jin-Hee Lee, Dahyun Nam, Robin Inho Kee, YoungKey Kim, Seok-Jun Buu"
     title: "Vision-Ultrasound Robotic System based on Deep Learning for Gas and Arc Hazard Detection in Manufacturing"
-    status: "arXiv preprint"
+    status: "Preprint"
     year: "2025"
     arxiv: "https://arxiv.org/abs/2502.05500"
 
@@ -60,7 +60,7 @@ journals:
   - authors: "Sangdo Kim*, Sunwoo Kim*, Jeonguk Kang, Robin Inho Kee, Kyung-Ryoul Mun, Yisoo Lee, KangGeon Kim, Youngsu Cha, Jongwon Lee"
     title: "Real-Time Gait Assessment and Sarcopenia Identification Using a Wearable Hip Assistive Robot"
     journal: "IEEE RA-L"
-    year: "2027"
+    status: "Accepted Dec 2026"
     project: "/projects/work-2022-07-01-KIST/"
 
   - authors: "Robin Inho Kee, Dahyun Nam, Seok-Jun Buu, Sung-Bae Cho"

@@ -579,6 +579,9 @@ html[data-theme="dark"] .v2-btn-primary {
   .research-tags-v2 {
     gap: 6px;
   }
+  .research-tags-v2 .secondary-area {
+    display: none;
+  }
   .research-tags-v2 span {
     padding: 6px 9px;
     font-size: 0.8rem;
@@ -1002,10 +1005,10 @@ html[data-theme="dark"] .v2-btn-primary {
 /* CV ---------------------------------------------------------------------- */
 .cv-v2-overview {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 320px;
-  gap: 54px;
+  grid-template-columns: minmax(0, 1fr) 270px;
+  gap: 42px;
   align-items: center;
-  padding: 36px 0 66px;
+  padding: 20px 0 46px;
 }
 .cv-v2-overview-copy {
   max-width: 620px;
@@ -1025,8 +1028,8 @@ html[data-theme="dark"] .v2-btn-primary {
 .cv-v2-paper {
   position: relative;
   display: block;
-  min-height: 410px;
-  padding: 30px 28px;
+  min-height: 350px;
+  padding: 24px 22px;
   border: 1px solid var(--v2-line);
   border-radius: 18px;
   background: #fff;
@@ -1049,6 +1052,7 @@ html[data-theme="dark"] .v2-btn-primary {
   gap: 20px;
 }
 .cv-v2-paper-head strong {
+  color: #101828;
   font-size: 1.08rem;
   letter-spacing: -0.025em;
 }
@@ -1141,6 +1145,7 @@ html[data-theme="dark"] .v2-btn-primary {
   }
   .cv-v2-paper {
     width: min(100%, 360px);
+    transform: none;
   }
 }
 
@@ -1757,17 +1762,6 @@ body {
   margin-top: 7px;
 }
 
-.cv-v2-overview {
-  grid-template-columns: minmax(0, 1fr) 270px;
-  gap: 42px;
-  padding: 20px 0 46px;
-}
-
-.cv-v2-paper {
-  min-height: 350px;
-  padding: 24px 22px;
-}
-
 .cv-web-list article {
   gap: 20px;
   padding: 16px 0;
@@ -1989,6 +1983,20 @@ body {
 
   .v2-hero h1 {
     max-width: none;
+  }
+  .v2-hero .v2-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 360px;
+  }
+  .v2-hero .v2-btn {
+    padding-inline: 6px;
+  }
+  .v2-inline-links {
+    gap: 8px 12px;
+  }
+  .v2-inline-links a {
+    white-space: nowrap;
   }
 
   .v2-hero-visual {
@@ -2315,6 +2323,14 @@ html[data-theme="dark"] .robin-home .v2-hero-background::after {
 @media (max-width: 620px) {
   .robin-home .v2-hero-background {
     inset: -8px -10px;
+  }
+}
+
+@media (max-width: 382px) {
+  .v2-inline-links {
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+    column-gap: 22px;
   }
 }
 

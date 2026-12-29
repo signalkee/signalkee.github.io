@@ -1,6 +1,7 @@
 ---
 layout: page
 title: "Few-Shot and Continual Learning for In-Vehicle Noise Classification"
+detail_description: "The IEEE Access study asks how to recognize a noise from a few recordings. The KDMS study asks how to learn new noise classes without forgetting earlier ones."
 description: "Identifying cabin noises from a few labeled recordings and learning new noise classes while retaining earlier ones."
 img: assets/img/softcomp/title.webp
 hero_alt: "Cabin noise sources and learned feature embeddings"
